@@ -94,12 +94,12 @@ export default async function RootLayout({
   // If the DB is unreachable at build/render time, fall back to the
   // curated nav alone rather than breaking every page's chrome — same
   // philosophy as app/sitemap.ts and generateStaticParams elsewhere.
-  const [categories, activeSale] = await Promise.all([
+  const [categories, pricing] = await Promise.all([
     getAllCategories().catch(() => []),
-    getPricingSettings()
-      .then((settings) => (settings.activeSale?.name ? settings.activeSale : null))
-      .catch(() => null),
+    getPricingSettings().catch(() => null),
   ]);
+  const activeSale = pricing?.activeSale?.name ? pricing.activeSale : null;
+  const welcomeDiscountPercentage = pricing?.welcomeDiscountPercentage ?? 0;
 
   return (
     <html lang="en" className={`${baloo.variable} ${nunito.variable}`}>
@@ -117,7 +117,11 @@ export default async function RootLayout({
         </a>
         <AuthSessionProvider>
           <CartSync />
-          <StorefrontChrome categories={categories} activeSale={activeSale}>
+          <StorefrontChrome
+            categories={categories}
+            activeSale={activeSale}
+            welcomeDiscountPercentage={welcomeDiscountPercentage}
+          >
             {children}
           </StorefrontChrome>
         </AuthSessionProvider>

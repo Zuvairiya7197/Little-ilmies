@@ -23,11 +23,14 @@ import type { ActiveSale } from "@/lib/settings/pricing-settings";
 export function StorefrontChrome({
   categories,
   activeSale = null,
+  welcomeDiscountPercentage = 0,
   children,
 }: {
   categories: Pick<Category, "id" | "slug" | "name" | "parentId">[];
   /** The named seasonal sale running now, shown in the announcement bar. */
   activeSale?: ActiveSale | null;
+  /** First-order offer for signed-in buyers, advertised in the announcement bar. */
+  welcomeDiscountPercentage?: number;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -44,7 +47,9 @@ export function StorefrontChrome({
 
   return (
     <>
-      <SiteHeader showRentAndRead={showRentAndRead} categories={categories} activeSale={activeSale} />
+      <SiteHeader showRentAndRead={showRentAndRead} categories={categories} activeSale={activeSale}
+        welcomeDiscountPercentage={welcomeDiscountPercentage}
+      />
       <main id="main-content" className="flex-1">
         {children}
       </main>

@@ -37,7 +37,7 @@ export async function sendOrderConfirmationEmail(orderId: string) {
 
   const itemLines = displayItems
     .map((item) => `- ${item.title}${item.detail ? `: ${item.detail}` : ""} — ${formatPrice(item.unitPrice, currency)}`)
-    .concat(order.discountAmount > 0 ? [`- Coupon discount — -${formatPrice(order.discountAmount, currency)}`] : [])
+    .concat(order.discountAmount > 0 ? [`- ${order.couponId ? "Coupon" : "Welcome"} discount — -${formatPrice(order.discountAmount, currency)}`] : [])
     .join("\n");
 
   const itemRows = displayItems
@@ -49,7 +49,7 @@ export async function sendOrderConfirmationEmail(orderId: string) {
     // Coupon discount, so the rows add up to the total.
     .concat(
       order.discountAmount > 0
-        ? `<tr><td style="padding:8px 0;color:#2f7a4f;">Coupon discount</td><td style="padding:8px 0;text-align:right;color:#2f7a4f;">- ${formatPrice(order.discountAmount, currency)}</td></tr>`
+        ? `<tr><td style="padding:8px 0;color:#2f7a4f;">${order.couponId ? "Coupon" : "Welcome"} discount</td><td style="padding:8px 0;text-align:right;color:#2f7a4f;">- ${formatPrice(order.discountAmount, currency)}</td></tr>`
         : ""
     );
 

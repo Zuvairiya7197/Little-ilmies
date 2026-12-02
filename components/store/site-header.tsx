@@ -49,10 +49,12 @@ export function SiteHeader({
   showRentAndRead = false,
   categories = [],
   activeSale = null,
+  welcomeDiscountPercentage = 0,
 }: {
   showRentAndRead?: boolean;
   categories?: Pick<Category, "id" | "slug" | "name" | "parentId">[];
   activeSale?: ActiveSale | null;
+  welcomeDiscountPercentage?: number;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -83,7 +85,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-50">
-      <AnnouncementBar activeSale={activeSale} />
+      <AnnouncementBar activeSale={activeSale} welcomeDiscountPercentage={welcomeDiscountPercentage} />
       <div
         className={cn(
           "transition-all duration-200",
