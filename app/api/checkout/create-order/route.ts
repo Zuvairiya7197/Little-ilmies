@@ -17,6 +17,7 @@ import { formatName } from "@/lib/formats";
 import { getPricingSettings } from "@/lib/settings/pricing-settings";
 import { CouponError, findUsableCoupon } from "@/lib/coupons/apply-coupon";
 import { couponDiscount } from "@/lib/coupons/discount";
+import { welcomeDiscountPercentageFor } from "@/lib/coupons/welcome-discount";
 import {
   BANK_TRANSFER_PAYMENT_DAYS,
   MAX_OPEN_BANK_TRANSFER_ORDERS,
@@ -309,7 +310,14 @@ export async function POST(request: NextRequest) {
       throw error;
     }
   }
-  const discountAmount = coupon ? couponDiscount(coupon, subtotal) : 0;
+  // The welcome discount (first paid order, signed in) never stacks with a
+  // coupon: the buyer gets whichever saves more, and a coupon that loses is
+  // left unused for a later order.
+  const welcomePercentage = await welcomeDiscountPercentageFor(session, buyerEmail);
+  const welcomeAmount = welcomePercentage > 0 ? couponDiscount({ type: "PERCENTAGE", value: welcomePercentage }, subtotal) : 0;
+  const couponAmount = coupon ? couponDiscount(coupon, subtotal) : 0;
+  if (coupon && welcomeAmount > couponAmount) coupon = null;
+  const discountAmount = Math.max(couponAmount, welcomeAmount);
   const taxAmount = 0;
   const totalAmount = subtotal - discountAmount + taxAmount;
 

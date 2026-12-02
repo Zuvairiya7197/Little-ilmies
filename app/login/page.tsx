@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/app-image";
 import { BuyerLoginForm } from "@/components/store/buyer-login-form";
+import { getPricingSettings } from "@/lib/settings/pricing-settings";
 
 export const metadata: Metadata = {
   title: "Login",
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ callbackUrl?: string }> }) {
   const { callbackUrl } = await searchParams;
+  const welcome = await getPricingSettings()
+    .then((settings) => settings.welcomeDiscountPercentage)
+    .catch(() => 0);
   return (
     <div className="relative isolate overflow-hidden bg-gradient-to-br from-cream via-blossom-50/40 to-ink-50/30 py-5 xl:min-h-[calc(100vh-9rem)] xl:py-6">
       <Image
@@ -78,6 +82,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <Image src="/images/star.webp" alt="" width={22} height={22} className="h-5 w-5 object-contain" />
             <span className="h-px flex-1 bg-ink-100" />
           </div>
+          {welcome > 0 && (
+            <p className="mt-3 rounded-2xl bg-sage-50 px-4 py-2 text-sm font-semibold text-sage-700">
+              🎁 New to Little Ilmies? Sign in and get {welcome}% off your first order. It&apos;s applied automatically at
+              checkout.
+            </p>
+          )}
           <p className="mt-3 text-sm font-semibold leading-relaxed text-ink-600">
             Purchased before? Use the same email you checked out with to see your downloads.
           </p>

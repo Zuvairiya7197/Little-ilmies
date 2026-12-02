@@ -7,6 +7,9 @@ export const BOOK_SALE_DISCOUNT_PERCENTAGE_KEY = "BOOK_SALE_DISCOUNT_PERCENTAGE"
 export const CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE_KEY = "CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE";
 export const BOOK_SALE_MODE_KEY = "BOOK_SALE_MODE";
 export const BOOK_SALE_WINDOWS_KEY = "BOOK_SALE_WINDOWS";
+export const WELCOME_DISCOUNT_PERCENTAGE_KEY = "WELCOME_DISCOUNT_PERCENTAGE";
+/** Off-by-default would hide the offer, so a new store starts at 15%. */
+export const DEFAULT_WELCOME_DISCOUNT_PERCENTAGE = 15;
 
 /**
  * When the book sale applies:
@@ -53,6 +56,11 @@ export interface PricingSettings {
   /** The book sale discount the admin set (for the settings form). */
   configuredBookSaleDiscountPercentage: number;
   customBundleDiscountPercentage: number;
+  /**
+   * Taken off a signed-in buyer's first paid order (see
+   * lib/coupons/welcome-discount.ts). 0 turns the offer off.
+   */
+  welcomeDiscountPercentage: number;
   bookSaleMode: BookSaleMode;
   saleWindows: SaleWindow[];
   activeSale: ActiveSale | null;
@@ -62,6 +70,7 @@ export interface PricingSettings {
 export interface PricingSettingsInput {
   bookSaleDiscountPercentage: number;
   customBundleDiscountPercentage: number;
+  welcomeDiscountPercentage: number;
   bookSaleMode: BookSaleMode;
   saleWindows: SaleWindow[];
 }
@@ -83,6 +92,7 @@ export const defaultPricingSettings: PricingSettings = {
   bookSaleDiscountPercentage: DEFAULT_BOOK_SALE_DISCOUNT_PERCENTAGE,
   configuredBookSaleDiscountPercentage: DEFAULT_BOOK_SALE_DISCOUNT_PERCENTAGE,
   customBundleDiscountPercentage: DEFAULT_CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE,
+  welcomeDiscountPercentage: DEFAULT_WELCOME_DISCOUNT_PERCENTAGE,
   bookSaleMode: "ALWAYS",
   saleWindows: DEFAULT_SALE_WINDOWS,
   activeSale: { name: null, discountPercentage: DEFAULT_BOOK_SALE_DISCOUNT_PERCENTAGE, endsOn: null },
@@ -147,6 +157,7 @@ export async function getPricingSettings(now = new Date()): Promise<PricingSetti
           CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE_KEY,
           BOOK_SALE_MODE_KEY,
           BOOK_SALE_WINDOWS_KEY,
+          WELCOME_DISCOUNT_PERCENTAGE_KEY,
         ],
       },
     },
@@ -168,6 +179,10 @@ export async function getPricingSettings(now = new Date()): Promise<PricingSetti
       byKey.get(CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE_KEY),
       DEFAULT_CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE
     ),
+    welcomeDiscountPercentage: parsePercentage(
+      byKey.get(WELCOME_DISCOUNT_PERCENTAGE_KEY),
+      DEFAULT_WELCOME_DISCOUNT_PERCENTAGE
+    ),
     bookSaleMode,
     saleWindows,
     activeSale,
@@ -183,6 +198,7 @@ export async function updatePricingSettings(settings: PricingSettingsInput) {
   await prisma.$transaction([
     upsertSetting(BOOK_SALE_DISCOUNT_PERCENTAGE_KEY, String(settings.bookSaleDiscountPercentage)),
     upsertSetting(CUSTOM_BUNDLE_DISCOUNT_PERCENTAGE_KEY, String(settings.customBundleDiscountPercentage)),
+    upsertSetting(WELCOME_DISCOUNT_PERCENTAGE_KEY, String(settings.welcomeDiscountPercentage)),
     upsertSetting(BOOK_SALE_MODE_KEY, settings.bookSaleMode),
     upsertSetting(BOOK_SALE_WINDOWS_KEY, JSON.stringify(windows)),
   ]);

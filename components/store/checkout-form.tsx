@@ -180,8 +180,6 @@ export function CheckoutForm({
     if (appliedCoupon && subtotal < appliedCoupon.minimum) setAppliedCoupon(null);
   }, [appliedCoupon, subtotal]);
   const couponAmount = appliedCoupon && subtotal >= appliedCoupon.minimum ? couponDiscount(appliedCoupon, subtotal) : 0;
-  const total = subtotal - couponAmount;
-  const totalSavings = savings + couponAmount;
   const currencyCode = lineItems[0]?.currencyCode;
   const isInrCheckout = currencyCode === "INR";
   const allowedPaymentMethodIds = getPaymentMethodIdsForCurrency(currencyCode, canUseApplePay);
@@ -193,6 +191,32 @@ export function CheckoutForm({
 
   const { data: session, status: sessionStatus } = useSession();
   const isLoggedIn = sessionStatus === "authenticated";
+
+  // Welcome offer: % off a signed-in buyer's first paid order. Fetched for
+  // guests too, so the sign-in link can say what signing in is worth.
+  const [welcomeOffer, setWelcomeOffer] = useState<{ percentage: number; eligible: boolean } | null>(null);
+  useEffect(() => {
+    if (sessionStatus === "loading") return;
+    let cancelled = false;
+    fetch("/api/checkout/welcome-offer", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) setWelcomeOffer({ percentage: data.percentage, eligible: data.eligible });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionStatus]);
+  const welcomeAmount =
+    welcomeOffer?.eligible && welcomeOffer.percentage > 0
+      ? couponDiscount({ type: "PERCENTAGE", value: welcomeOffer.percentage }, subtotal)
+      : 0;
+  // Never both: the buyer gets whichever saves more (the server does the same).
+  const useWelcome = welcomeAmount > 0 && welcomeAmount >= couponAmount;
+  const orderDiscount = useWelcome ? welcomeAmount : couponAmount;
+  const total = subtotal - orderDiscount;
+  const totalSavings = savings + orderDiscount;
 
   const {
     register,
@@ -410,8 +434,17 @@ export function CheckoutForm({
               Signed in as <span className="font-semibold text-sage-700">{session?.user?.email}</span>
             </span>
           ) : (
-            <Link href="/login" className="shrink-0 text-sm text-ink-400">
-              Already have an account? <span className="font-semibold text-blossom-600">Login</span>
+            <Link href="/login?callbackUrl=/checkout" className="shrink-0 text-sm text-ink-400">
+              {welcomeOffer && welcomeOffer.percentage > 0 ? (
+                <>
+                  <span className="font-semibold text-blossom-600">Sign in</span> and get {welcomeOffer.percentage}% off your
+                  first order
+                </>
+              ) : (
+                <>
+                  Already have an account? <span className="font-semibold text-blossom-600">Login</span>
+                </>
+              )}
             </Link>
           )}
         </div>
@@ -651,7 +684,19 @@ export function CheckoutForm({
                   <span>- {formatPrice(savings, currencyCode)}</span>
                 </div>
               )}
-              {appliedCoupon && couponAmount > 0 && (
+              {useWelcome && (
+                <div className="flex items-center justify-between text-sage-700">
+                  <span>Welcome discount ({welcomeOffer?.percentage}% off your first order)</span>
+                  <span>- {formatPrice(welcomeAmount, currencyCode)}</span>
+                </div>
+              )}
+              {useWelcome && appliedCoupon && (
+                <p className="text-xs text-ink-400">
+                  Your welcome discount saves more than coupon {appliedCoupon.code}, so we used that. Keep the coupon for a
+                  later order.
+                </p>
+              )}
+              {!useWelcome && appliedCoupon && couponAmount > 0 && (
                 <div className="flex items-center justify-between text-sage-700">
                   <span>
                     Coupon <span className="font-mono">{appliedCoupon.code}</span>

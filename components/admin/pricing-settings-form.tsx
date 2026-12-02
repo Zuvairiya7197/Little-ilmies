@@ -33,6 +33,9 @@ export function PricingSettingsForm({ settings }: { settings: PricingSettings })
   const [customBundleDiscountPercentage, setCustomBundleDiscountPercentage] = useState(
     String(settings.customBundleDiscountPercentage)
   );
+  const [welcomeDiscountPercentage, setWelcomeDiscountPercentage] = useState(
+    String(settings.welcomeDiscountPercentage)
+  );
   const [bookSaleMode, setBookSaleMode] = useState<BookSaleMode>(settings.bookSaleMode);
   const [windows, setWindows] = useState<WindowRow[]>(
     settings.saleWindows.map((w) => ({
@@ -67,6 +70,7 @@ export function PricingSettingsForm({ settings }: { settings: PricingSettings })
         body: JSON.stringify({
           bookSaleDiscountPercentage,
           customBundleDiscountPercentage,
+          welcomeDiscountPercentage,
           bookSaleMode,
           saleWindows: windows,
         }),
@@ -129,6 +133,22 @@ export function PricingSettingsForm({ settings }: { settings: PricingSettings })
             className="admin-input"
           />
           <span className="mt-1 block text-xs text-ink-400">Bundles keep this discount all year.</span>
+        </label>
+        <label className="block w-56">
+          <span className="mb-1.5 block text-sm font-semibold text-ink-600">Welcome discount, first order (%)</span>
+          <input
+            id="welcome-discount"
+            type="number"
+            min="0"
+            max="50"
+            step="1"
+            value={welcomeDiscountPercentage}
+            onChange={(event) => setWelcomeDiscountPercentage(event.target.value)}
+            className="admin-input"
+          />
+          <span className="mt-1 block text-xs text-ink-400">
+            For signed-in buyers with no paid order yet. Never added on top of a coupon. 0 turns it off.
+          </span>
         </label>
       </div>
 

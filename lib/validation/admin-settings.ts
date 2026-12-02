@@ -18,6 +18,7 @@ export const pricingSettingsSchema = z
   .object({
     bookSaleDiscountPercentage: z.coerce.number().min(0).max(100),
     customBundleDiscountPercentage: z.coerce.number().min(0).max(100),
+    welcomeDiscountPercentage: z.coerce.number().min(0).max(50),
     bookSaleMode: z.enum(["ALWAYS", "SCHEDULED", "OFF"]).default("ALWAYS"),
     saleWindows: z.array(saleWindowSchema).max(30).default([]),
   })

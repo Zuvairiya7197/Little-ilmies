@@ -34,7 +34,7 @@ export async function sendBankTransferOrderEmails(orderId: string) {
   const deadline = bankTransferDeadline(order.createdAt).toLocaleDateString("en-GB", { dateStyle: "medium" });
   const discountLine =
     order.discountAmount > 0
-      ? `Your coupon discount of ${formatPrice(order.discountAmount, order.currencyCode as CurrencyCode)} is included.`
+      ? `Your ${order.couponId ? "coupon" : "welcome"} discount of ${formatPrice(order.discountAmount, order.currencyCode as CurrencyCode)} is included.`
       : "";
 
   await sendMail({
