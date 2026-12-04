@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Book3D } from "@/components/ui/book-3d";
 import Image from "@/components/ui/app-image";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Check, ShoppingCart } from "lucide-react";
@@ -125,13 +126,7 @@ export function CustomBundleBuilder({ bundle }: { bundle: BundleSummary }) {
                           positions[index] ?? ""
                         )}
                       >
-                        <Image
-                          src={book.coverImage}
-                          alt=""
-                          fill
-                          sizes="(min-width: 1024px) 120px, 25vw"
-                          className="object-contain"
-                        />
+                        <Book3D src={book.coverImage} alt="" sizes="(min-width: 1024px) 120px, 25vw" maxWidth={92} maxHeight={96} />
                       </div>
                     );
                   })}

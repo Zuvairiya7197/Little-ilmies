@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "@/components/ui/app-image";
+import { Book3D } from "@/components/ui/book-3d";
 import { Heart } from "lucide-react";
 import { useWishlistStore } from "@/lib/store/use-wishlist-store";
 import { cn } from "@/lib/utils/cn";
@@ -19,12 +19,12 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
   return (
     <div className="lg:hidden">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-ink-100 via-blossom-100 to-cream-100 shadow-card sm:rounded-[1.45rem]">
-        <Image
+        <Book3D
           src={product.coverImage}
           alt={`${product.title} book cover`}
-          fill
           sizes="(max-width: 480px) 90vw, 420px"
-          className="object-contain p-2 xs:p-3 sm:p-4"
+          maxWidth={70}
+          maxHeight={82}
           priority
         />
 

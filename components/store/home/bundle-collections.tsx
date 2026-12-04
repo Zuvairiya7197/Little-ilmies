@@ -1,5 +1,6 @@
 "use client";
 
+import { Book3D } from "@/components/ui/book-3d";
 import Image from "@/components/ui/app-image";
 import Link from "next/link";
 import { Gift, CheckCircle2, ArrowRight, Languages, Heart, Landmark, Moon, Sparkles, Star, type LucideIcon } from "lucide-react";
@@ -101,7 +102,7 @@ export function BundleCard({ bundle, index }: { bundle: BundleSummary; index: nu
                 key={product.id}
                 className={`absolute aspect-[3/4] transition-transform duration-300 ${coverStyles[i] ?? coverStyles[0]}`}
               >
-                <Image src={product.coverImage} alt="" fill sizes="144px" className="object-contain object-center" />
+                <Book3D src={product.coverImage} alt="" sizes="144px" maxWidth={92} maxHeight={96} />
               </div>
             );
           })}

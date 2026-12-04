@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "@/components/ui/app-image";
+import { Book3D } from "@/components/ui/book-3d";
 import { BookOpen, Clock } from "lucide-react";
 import { BookPreviewModal } from "@/components/book-preview/book-preview-modal";
 import { cn } from "@/lib/utils/cn";
@@ -31,12 +31,12 @@ export function BookPreviewCard({
       {showCover && (
       <div className="group relative mx-auto hidden w-full max-w-xl md:block">
         <div className="relative h-[clamp(25rem,38vw,34rem)] overflow-hidden">
-          <Image
+          <Book3D
             src={coverImage}
             alt={`${title} book cover`}
-            fill
             sizes="(max-width: 1024px) 46vw, 560px"
-            className="object-contain object-center"
+            maxWidth={72}
+            maxHeight={86}
             priority
           />
         </div>

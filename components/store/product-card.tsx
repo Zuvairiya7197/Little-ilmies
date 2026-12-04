@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "@/components/ui/app-image";
+import { Book3D } from "@/components/ui/book-3d";
 import Link from "next/link";
 import { Star, Heart, Eye, ShoppingBag } from "lucide-react";
 import type { ProductSummary } from "@/types/catalog";
@@ -56,13 +56,13 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
         aria-label={`View ${product.title}`}
       />
       <div className="relative overflow-hidden bg-cream-100">
-        <div className="relative aspect-[3/4] p-6 xs:p-7">
-          <Image
+        <div className="relative aspect-[3/4]">
+          <Book3D
             src={product.coverImage}
             alt={`${product.title} book cover`}
-            fill
             sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
-            className="object-contain object-center p-6 xs:p-7"
+            maxWidth={70}
+            maxHeight={78}
           />
         </div>
 
