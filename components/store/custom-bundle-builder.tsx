@@ -12,6 +12,7 @@ import { formatPrice } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
 import { resolveProductPrice } from "@/lib/pricing/resolve-price";
 import { calculateCustomBundlePrice } from "@/lib/pricing/automatic-pricing";
+import { FormattedText } from "@/components/ui/formatted-text";
 
 export function CustomBundleBuilder({ bundle }: { bundle: BundleSummary }) {
   const currency = useCurrencyStore((state) => state.currency);
@@ -143,7 +144,7 @@ export function CustomBundleBuilder({ bundle }: { bundle: BundleSummary }) {
             )}
           </div>
           <h1 className="mt-5 font-display text-3xl font-bold text-ink-900">{bundle.name}</h1>
-          {bundle.description && <p className="mt-2 text-base leading-7 text-ink-500">{bundle.description}</p>}
+          {bundle.description && <FormattedText text={bundle.description} className="mt-2 text-base leading-7 text-ink-500" />}
         </div>
 
         <div className="rounded-3xl bg-cream-50 p-5 shadow-clay-sm">

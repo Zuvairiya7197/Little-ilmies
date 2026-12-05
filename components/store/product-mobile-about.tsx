@@ -1,5 +1,6 @@
 import { BookOpen, Download, Smartphone, BookMarked, Palette, Sparkles, Check, ShieldCheck } from "lucide-react";
 import type { ProductDetail } from "@/types/catalog";
+import { FormattedText } from "@/components/ui/formatted-text";
 
 const aboutTags = [
   { label: "Authentic Content", icon: BookMarked, tint: "bg-ink-50 text-ink-600" },
@@ -39,7 +40,7 @@ export function ProductMobileAbout({ product }: { product: ProductDetail }) {
 
       <div>
         <h2 className="font-display text-2xl font-bold text-ink-700">About this book</h2>
-        <p className="mt-4 text-lg leading-relaxed text-ink-500">{product.description}</p>
+        <FormattedText text={product.description} className="mt-4 text-lg leading-relaxed text-ink-500" />
 
         <div className="mt-5 flex flex-wrap gap-5">
           {aboutTags.map(({ label, icon: Icon, tint }) => (
