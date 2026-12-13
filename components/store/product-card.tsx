@@ -12,6 +12,7 @@ import { useCartStore } from "@/lib/store/use-cart-store";
 import { useWishlistStore } from "@/lib/store/use-wishlist-store";
 import { useProductPrice } from "@/hooks/use-product-price";
 import { BookPreviewModal } from "@/components/book-preview/book-preview-modal";
+import { isPrintableKit } from "@/lib/product-kind";
 
 export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummary; tintIndex?: number }) {
   const addItem = useCartStore((s) => s.addItem);
@@ -188,6 +189,7 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
           previewImages={previewImages}
           productSlug={product.slug}
           pageCount={product.pageCount}
+          isKit={isPrintableKit(product)}
         />
       )}
     </div>
