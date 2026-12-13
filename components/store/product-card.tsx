@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Book3D } from "@/components/ui/book-3d";
+import Image from "@/components/ui/app-image";
 import Link from "next/link";
 import { Star, Heart, Eye, ShoppingBag } from "lucide-react";
 import type { ProductSummary } from "@/types/catalog";
@@ -48,6 +49,7 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
   const previewImages = product.previewImages ?? [];
   const ageLabel = formatAgeRange(product);
   const previewAvailable = product.hasFreePreview && previewImages.length > 0;
+  const isKit = isPrintableKit(product);
 
   return (
     <div className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-cream-50 shadow-clay transition-transform duration-300 hover:-translate-y-1 has-[a:active]:scale-[0.97] has-[a:active]:duration-100">
@@ -58,13 +60,25 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
       />
       <div className="relative overflow-hidden bg-cream-100">
         <div className="relative aspect-[3/4]">
-          <Book3D
-            src={product.coverImage}
-            alt={`${product.title} book cover`}
-            sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
-            maxWidth={70}
-            maxHeight={78}
-          />
+          {isKit ? (
+            // A kit is a flat product photo, not a book: it fills the whole
+            // picture area instead of standing as a small 3D book.
+            <Image
+              src={product.coverImage}
+              alt={`${product.title} printable kit`}
+              fill
+              sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <Book3D
+              src={product.coverImage}
+              alt={`${product.title} book cover`}
+              sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
+              maxWidth={70}
+              maxHeight={78}
+            />
+          )}
         </div>
 
         {(product.isBestseller || product.isNewArrival || isOnSale) && (
@@ -189,7 +203,7 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
           previewImages={previewImages}
           productSlug={product.slug}
           pageCount={product.pageCount}
-          isKit={isPrintableKit(product)}
+          isKit={isKit}
         />
       )}
     </div>
