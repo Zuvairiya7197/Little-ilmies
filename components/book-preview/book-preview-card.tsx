@@ -86,6 +86,7 @@ export function BookPreviewCard({
           previewImages={previewImages}
           productSlug={productSlug}
           pageCount={pageCount}
+          isKit={isKit}
         />
       )}
     </div>
