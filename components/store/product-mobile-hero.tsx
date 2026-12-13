@@ -15,6 +15,7 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isWishlisted = useWishlistStore((s) => s.items.some((i) => i.productId === product.id));
 
+  const isKit = isPrintableKit(product);
   const dotCount = Math.max(1, Math.min(5, product.previewImages.length || 1));
 
   return (
@@ -22,10 +23,10 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-ink-100 via-blossom-100 to-cream-100 shadow-card sm:rounded-[1.45rem]">
         <Book3D
           src={product.coverImage}
-          alt={isPrintableKit(product) ? `${product.title} printable kit` : `${product.title} book cover`}
+          alt={isKit ? `${product.title} printable kit` : `${product.title} book cover`}
           sizes="(max-width: 480px) 90vw, 420px"
-          maxWidth={70}
-          maxHeight={82}
+          maxWidth={isKit ? 100 : 70}
+          maxHeight={isKit ? 100 : 82}
           priority
         />
 
@@ -77,7 +78,7 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
         pageCount={product.pageCount}
         hasFreePreview={product.hasFreePreview}
         showCover={false}
-        isKit={isPrintableKit(product)}
+        isKit={isKit}
       />
     </div>
   );

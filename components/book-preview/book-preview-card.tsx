@@ -39,8 +39,8 @@ export function BookPreviewCard({
             src={coverImage}
             alt={isKit ? `${title} printable kit` : `${title} book cover`}
             sizes="(max-width: 1024px) 46vw, 560px"
-            maxWidth={72}
-            maxHeight={86}
+            maxWidth={isKit ? 100 : 72}
+            maxHeight={isKit ? 100 : 86}
             priority
           />
         </div>

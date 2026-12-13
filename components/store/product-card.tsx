@@ -43,6 +43,7 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
   const resolvedPrice = useProductPrice(product);
   const displayPrice = resolvedPrice.salePrice ?? resolvedPrice.regularPrice;
   const isOnSale = Boolean(resolvedPrice.salePrice);
+  const isKit = isPrintableKit(product);
   void tintIndex;
   const [previewOpen, setPreviewOpen] = useState(false);
   const previewImages = product.previewImages ?? [];
@@ -60,10 +61,10 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
         <div className="relative aspect-[3/4]">
           <Book3D
             src={product.coverImage}
-            alt={`${product.title} book cover`}
+            alt={isKit ? `${product.title} printable kit` : `${product.title} book cover`}
             sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
-            maxWidth={70}
-            maxHeight={78}
+            maxWidth={isKit ? 100 : 70}
+            maxHeight={isKit ? 100 : 78}
           />
         </div>
 
@@ -189,7 +190,7 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
           previewImages={previewImages}
           productSlug={product.slug}
           pageCount={product.pageCount}
-          isKit={isPrintableKit(product)}
+          isKit={isKit}
         />
       )}
     </div>
