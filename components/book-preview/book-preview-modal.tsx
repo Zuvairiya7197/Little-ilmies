@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { cn } from "@/lib/utils/cn";
 import { InteractiveBook } from "@/components/book-preview/interactive-book";
+import { KitPageGallery } from "@/components/book-preview/kit-page-gallery";
 
 const BOOK_WIDTH = 380;
 const BOOK_HEIGHT = 520;
@@ -19,6 +21,7 @@ export function BookPreviewModal({
   previewImages,
   productSlug,
   pageCount,
+  isKit = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -27,6 +30,8 @@ export function BookPreviewModal({
   previewImages: string[];
   productSlug: string;
   pageCount: number;
+  /** Printable kits show their pages flat in a gallery, not as a flip book. */
+  isKit?: boolean;
 }) {
   const [scale, setScale] = useState(1);
   const [mounted, setMounted] = useState(false);
@@ -70,7 +75,7 @@ export function BookPreviewModal({
           role="dialog"
           aria-modal="true"
           aria-label={`Preview of ${title}`}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-700/90 p-4 backdrop-blur-sm"
+          className={cn("fixed inset-0 z-[100] flex items-center justify-center bg-ink-700/90 p-4 backdrop-blur-sm", isKit && "py-6 sm:px-20")}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -79,6 +84,9 @@ export function BookPreviewModal({
             if (e.target === e.currentTarget) onClose();
           }}
         >
+          {isKit ? (
+            <KitPageGallery title={title} pages={previewImages} onClose={onClose} />
+          ) : (
           <div
             className="origin-center"
             style={{
@@ -99,6 +107,7 @@ export function BookPreviewModal({
               height={BOOK_HEIGHT}
             />
           </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
