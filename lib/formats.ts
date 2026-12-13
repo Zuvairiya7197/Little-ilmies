@@ -16,7 +16,7 @@ export const FORMAT_DETAILS: Record<
     benefits: () => [
       "Instant digital download after purchase",
       "Print at home in full colour",
-      "Print again whenever you need, for personal use under the book's licence",
+      "Print again whenever you need, for personal use under its licence",
     ],
   },
   BW_PDF: {
@@ -26,7 +26,7 @@ export const FORMAT_DETAILS: Record<
     benefits: () => [
       "Instant digital download after purchase",
       "Ink-friendly pages for economical home printing",
-      "Print again whenever you need, for personal use under the book's licence",
+      "Print again whenever you need, for personal use under its licence",
     ],
   },
   RENT_AND_READ: {

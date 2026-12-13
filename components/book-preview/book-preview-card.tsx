@@ -14,6 +14,7 @@ export function BookPreviewCard({
   pageCount,
   hasFreePreview,
   showCover = true,
+  isKit = false,
 }: {
   title: string;
   coverImage: string;
@@ -22,9 +23,12 @@ export function BookPreviewCard({
   pageCount: number;
   hasFreePreview: boolean;
   showCover?: boolean;
+  /** Printable kits: "See All Pages" instead of book wording. */
+  isKit?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const previewAvailable = hasFreePreview && previewImages.length > 0;
+  const previewLabel = isKit ? "See All Pages" : "Flip Through Sample Pages";
 
   return (
     <div id="preview">
@@ -33,7 +37,7 @@ export function BookPreviewCard({
         <div className="relative h-[clamp(25rem,38vw,34rem)] overflow-hidden">
           <Book3D
             src={coverImage}
-            alt={`${title} book cover`}
+            alt={isKit ? `${title} printable kit` : `${title} book cover`}
             sizes="(max-width: 1024px) 46vw, 560px"
             maxWidth={72}
             maxHeight={86}
@@ -48,7 +52,7 @@ export function BookPreviewCard({
             className="tap-target mx-auto mt-4 flex items-center justify-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-ink-600 shadow-clay transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lifted"
           >
             <BookOpen className="h-4 w-4 text-ink-500" aria-hidden="true" />
-            Flip Through Sample Pages
+            {previewLabel}
           </button>
         ) : (
           <span className="tap-target mx-auto mt-4 flex items-center justify-center gap-2 rounded-full bg-cream-100 px-5 py-2.5 text-sm font-semibold text-ink-300">
@@ -69,7 +73,7 @@ export function BookPreviewCard({
           )}
         >
           <BookOpen className="h-4 w-4 text-ink-500" aria-hidden="true" />
-          Flip Through Sample Pages
+          {previewLabel}
         </button>
       )}
 

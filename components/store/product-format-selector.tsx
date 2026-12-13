@@ -31,6 +31,7 @@ import { useProductEntitlement } from "@/hooks/use-product-entitlement";
 import { useRentalEligible } from "@/hooks/use-rental-eligible";
 import { resolveProductPrice, type ResolvedPrice } from "@/lib/pricing/resolve-price";
 import { RENTAL_CURRENCY_CODE } from "@/lib/rentals/config";
+import { productNoun } from "@/lib/product-kind";
 import {
   FORMAT_DETAILS,
   FORMAT_URL_PARAM,
@@ -242,7 +243,7 @@ export function ProductFormatSelector({ product }: ProductFormatSelectorProps) {
         />
       ) : (
         <div className="mt-5 rounded-3xl bg-cream-50 p-5 text-sm text-ink-500 shadow-clay-sm">
-          This book isn&apos;t available to buy right now. Please check back soon.
+          This {productNoun(product)} isn&apos;t available to buy right now. Please check back soon.
         </div>
       )}
     </section>
