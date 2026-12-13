@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Book3D } from "@/components/ui/book-3d";
+import Image from "@/components/ui/app-image";
 import { BookOpen, Clock } from "lucide-react";
 import { BookPreviewModal } from "@/components/book-preview/book-preview-modal";
 import { cn } from "@/lib/utils/cn";
@@ -35,14 +36,26 @@ export function BookPreviewCard({
       {showCover && (
       <div className="group relative mx-auto hidden w-full max-w-xl md:block">
         <div className="relative h-[clamp(25rem,38vw,34rem)] overflow-hidden">
-          <Book3D
-            src={coverImage}
-            alt={isKit ? `${title} printable kit` : `${title} book cover`}
-            sizes="(max-width: 1024px) 46vw, 560px"
-            maxWidth={72}
-            maxHeight={86}
-            priority
-          />
+          {isKit ? (
+            // Kits are flat product photos, not books: show the photo whole.
+            <Image
+              src={coverImage}
+              alt={`${title} printable kit`}
+              fill
+              sizes="(max-width: 1024px) 46vw, 560px"
+              priority
+              className="object-contain"
+            />
+          ) : (
+            <Book3D
+              src={coverImage}
+              alt={`${title} book cover`}
+              sizes="(max-width: 1024px) 46vw, 560px"
+              maxWidth={72}
+              maxHeight={86}
+              priority
+            />
+          )}
         </div>
 
         {previewAvailable ? (

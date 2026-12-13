@@ -1,6 +1,7 @@
 "use client";
 
 import { Book3D } from "@/components/ui/book-3d";
+import Image from "@/components/ui/app-image";
 import { Heart } from "lucide-react";
 import { useWishlistStore } from "@/lib/store/use-wishlist-store";
 import { cn } from "@/lib/utils/cn";
@@ -15,19 +16,32 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
   const isWishlisted = useWishlistStore((s) => s.items.some((i) => i.productId === product.id));
 
+  const isKit = isPrintableKit(product);
   const dotCount = Math.max(1, Math.min(5, product.previewImages.length || 1));
 
   return (
     <div className="lg:hidden">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-ink-100 via-blossom-100 to-cream-100 shadow-card sm:rounded-[1.45rem]">
-        <Book3D
-          src={product.coverImage}
-          alt={isPrintableKit(product) ? `${product.title} printable kit` : `${product.title} book cover`}
-          sizes="(max-width: 480px) 90vw, 420px"
-          maxWidth={70}
-          maxHeight={82}
-          priority
-        />
+        {isKit ? (
+          // Kits are flat product photos, not books: fill the picture box.
+          <Image
+            src={product.coverImage}
+            alt={`${product.title} printable kit`}
+            fill
+            sizes="(max-width: 480px) 90vw, 420px"
+            priority
+            className="object-cover"
+          />
+        ) : (
+          <Book3D
+            src={product.coverImage}
+            alt={`${product.title} book cover`}
+            sizes="(max-width: 480px) 90vw, 420px"
+            maxWidth={70}
+            maxHeight={82}
+            priority
+          />
+        )}
 
         {(product.isBestseller || product.isNewArrival) && (
           <span
@@ -77,7 +91,7 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
         pageCount={product.pageCount}
         hasFreePreview={product.hasFreePreview}
         showCover={false}
-        isKit={isPrintableKit(product)}
+        isKit={isKit}
       />
     </div>
   );
