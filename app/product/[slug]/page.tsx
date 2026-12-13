@@ -17,6 +17,7 @@ import { getRatingCounts, isFirstReviewerTaken } from "@/lib/reviews/queries";
 import { getCouponMinimums } from "@/lib/settings/coupon-settings";
 import { findPrice } from "@/lib/pricing/resolve-price";
 import { formatName } from "@/lib/formats";
+import { isPrintableKit } from "@/lib/product-kind";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { Reveal } from "@/components/ui/reveal";
@@ -95,13 +96,17 @@ export default async function ProductPage({ params }: PageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Book",
     name: product.title,
     description: product.shortDescription,
     image: product.coverImage,
-    bookFormat: "https://schema.org/EBook",
-    inLanguage: product.language,
-    numberOfPages: product.pageCount,
+    ...(isPrintableKit(product)
+      ? { "@type": "Product", brand: { "@type": "Brand", name: "Little Ilmies" } }
+      : {
+          "@type": "Book",
+          bookFormat: "https://schema.org/EBook",
+          inLanguage: product.language,
+          numberOfPages: product.pageCount,
+        }),
     // Search engines reject a rating with no reviews behind it.
     ...(product.reviewCount > 0
       ? {
@@ -137,6 +142,7 @@ export default async function ProductPage({ params }: PageProps) {
               productSlug={product.slug}
               pageCount={product.pageCount}
               hasFreePreview={product.hasFreePreview}
+              isKit={isPrintableKit(product)}
             />
           </div>
 

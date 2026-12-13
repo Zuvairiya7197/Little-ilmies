@@ -1,4 +1,5 @@
 import { BadgeCheck, Gift, Heart, Star, Trophy } from "lucide-react";
+import { productNoun } from "@/lib/product-kind";
 import { StarRating } from "@/components/store/star-rating";
 import { ReviewForm } from "@/components/store/review-form";
 import type { ProductDetail } from "@/types/catalog";
@@ -19,7 +20,7 @@ export function ProductReviews({
   /** A buyer already earned the first-reviewer reward (gifted reviews don't count). */
   firstReviewerTaken: boolean;
   couponMinimums: CouponMinimums;
-  product: Pick<ProductDetail, "id" | "rating" | "reviewCount" | "reviews">;
+  product: Pick<ProductDetail, "id" | "rating" | "reviewCount" | "reviews" | "categorySlugs">;
   rewards: ReviewRewardSettings;
   /** Approved reviews per star rating — all of them, not just those listed. */
   ratingCounts: Record<number, number>;
@@ -50,13 +51,13 @@ export function ProductReviews({
                 <strong className="font-bold text-ink-700">
                   {isUnreviewed ? "No reviews yet — be the first!" : "Be the first buyer to review!"}
                 </strong>{" "}
-                Bought this book? The first approved buyer review earns{" "}
+                Bought this {productNoun(product)}? The first approved buyer review earns{" "}
                 <strong className="font-bold text-ink-700">{rewardPercentage}% off</strong> a future order
                 <CouponMinimumNote minimums={couponMinimums} />.
               </>
             ) : (
               <>
-                <strong className="font-bold text-ink-700">Bought this book?</strong> Share your review and get{" "}
+                <strong className="font-bold text-ink-700">Bought this {productNoun(product)}?</strong> Share your review and get{" "}
                 <strong className="font-bold text-ink-700">{rewardPercentage}% off</strong> your next order
                 <CouponMinimumNote minimums={couponMinimums} />.
               </>
@@ -153,7 +154,7 @@ export function ProductReviews({
           </ul>
         ) : (
           <p className="rounded-2xl border border-dashed border-ink-200 p-6 text-center text-sm text-ink-400">
-            Reviews come only from families who bought or rented this book, or were given a copy to review.
+            Reviews come only from families who bought or rented this {productNoun(product)}, or were given a copy to review.
           </p>
         )}
       </div>

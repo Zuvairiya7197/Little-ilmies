@@ -6,6 +6,7 @@ import { useWishlistStore } from "@/lib/store/use-wishlist-store";
 import { cn } from "@/lib/utils/cn";
 import type { ProductDetail } from "@/types/catalog";
 import { BookPreviewCard } from "@/components/book-preview/book-preview-card";
+import { isPrintableKit } from "@/lib/product-kind";
 
 /** Mobile & tablet: single cover image with bestseller/sale badge, wishlist
  * heart, and pagination dots — matches app-style PDP design. Desktop keeps
@@ -21,7 +22,7 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-ink-100 via-blossom-100 to-cream-100 shadow-card sm:rounded-[1.45rem]">
         <Book3D
           src={product.coverImage}
-          alt={`${product.title} book cover`}
+          alt={isPrintableKit(product) ? `${product.title} printable kit` : `${product.title} book cover`}
           sizes="(max-width: 480px) 90vw, 420px"
           maxWidth={70}
           maxHeight={82}
@@ -76,6 +77,7 @@ export function ProductMobileHero({ product }: { product: ProductDetail }) {
         pageCount={product.pageCount}
         hasFreePreview={product.hasFreePreview}
         showCover={false}
+        isKit={isPrintableKit(product)}
       />
     </div>
   );
