@@ -75,6 +75,14 @@ export default async function EditBundlePage({ params }: PageProps) {
             bundle.bundlePriceUsd != null
               ? bundle.bundlePriceUsd / 100
               : undefined,
+          bundlePriceGbp:
+            bundle.bundlePriceGbp != null
+              ? bundle.bundlePriceGbp / 100
+              : undefined,
+          bundlePriceAed:
+            bundle.bundlePriceAed != null
+              ? bundle.bundlePriceAed / 100
+              : undefined,
           productIds: bundle.products.map((p) => p.productId),
           sizePrices: Array.from(
             new Set(bundle.customPrices.map((price) => price.quantity)),

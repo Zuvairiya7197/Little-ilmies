@@ -5,8 +5,11 @@ import { bundleFormSchema } from "@/lib/validation/admin-bundle";
 import { revalidateCatalogPaths } from "@/lib/catalog-revalidation";
 import { CURRENCIES } from "@/types/pricing";
 
-function toMinorUnits(value: number | undefined) {
-  return value == null ? undefined : Math.round(value * 100);
+/** Major to minor units. null (an emptied price box) stays null so it clears
+ * the price; undefined (field not sent) leaves it unchanged. */
+function toMinorUnits(value: number | null | undefined) {
+  if (value === null) return null;
+  return value === undefined ? undefined : Math.round(value * 100);
 }
 
 interface RouteParams {
@@ -49,6 +52,8 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         isActive: parsed.data.isActive,
         bundlePriceInr: toMinorUnits(parsed.data.bundlePriceInr),
         bundlePriceUsd: toMinorUnits(parsed.data.bundlePriceUsd),
+        bundlePriceGbp: toMinorUnits(parsed.data.bundlePriceGbp),
+        bundlePriceAed: toMinorUnits(parsed.data.bundlePriceAed),
         products: { create: parsed.data.productIds.map((productId) => ({ productId })) },
         customPrices:
           parsed.data.type === "CUSTOM"

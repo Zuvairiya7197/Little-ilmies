@@ -7,7 +7,7 @@ import type {
   ProductFormat,
   ProductSummary,
 } from "@/types/catalog";
-import type { CurrencyCode } from "@/types/pricing";
+import { CURRENCIES, FALLBACK_CURRENCY, type CurrencyCode, type RegionalPrice } from "@/types/pricing";
 import { Prisma } from "@prisma/client";
 import { defaultExtra, detailExtras } from "@/data/product-details";
 import { bundleCoverUrl, categoryCoverUrl, productCoverUrl, productPreviewUrls } from "@/lib/catalog-assets";
@@ -223,6 +223,38 @@ export async function getHomepageSampleProduct(): Promise<{
   };
 }
 
+/**
+ * A fixed bundle's price in every store currency (INR, USD, GBP, AED). The
+ * price set in the admin wins; an empty one is worked out from the bundle's
+ * books in that currency minus the bundle discount, so shoppers see their
+ * own currency rather than falling back to USD. A currency is skipped only
+ * when a book in the bundle has no price in it.
+ */
+function fixedBundlePrices(
+  bundle: { bundlePriceInr: number | null; bundlePriceUsd: number | null; bundlePriceGbp: number | null; bundlePriceAed: number | null },
+  products: ProductSummary[],
+  discountPercentage: number
+): RegionalPrice[] {
+  const setPrices: Record<CurrencyCode, number | null> = {
+    INR: bundle.bundlePriceInr,
+    USD: bundle.bundlePriceUsd,
+    GBP: bundle.bundlePriceGbp,
+    AED: bundle.bundlePriceAed,
+  };
+
+  return (Object.keys(CURRENCIES) as CurrencyCode[]).flatMap((currencyCode) => {
+    let regularPrice = setPrices[currencyCode];
+    if (regularPrice == null) {
+      const bookPrices = products.map(
+        (product) => product.prices.find((p) => p.currencyCode === currencyCode && p.isActive !== false)?.regularPrice
+      );
+      if (products.length === 0 || bookPrices.some((price) => price == null)) return [];
+      regularPrice = calculateCustomBundlePrice(bookPrices as number[], discountPercentage, currencyCode).salePrice;
+    }
+    return [{ currencyCode, regularPrice, isDefault: currencyCode === FALLBACK_CURRENCY, isActive: true }];
+  });
+}
+
 export async function getActiveBundles(): Promise<BundleSummary[]> {
   const settings = await getCatalogSettings();
   const bundles = await prisma.bundle.findMany({
@@ -276,21 +308,7 @@ export async function getActiveBundles(): Promise<BundleSummary[]> {
                 {}
               )
           )
-        : [
-            ...(bundle.bundlePriceInr != null
-              ? [{ currencyCode: "INR" as CurrencyCode, regularPrice: bundle.bundlePriceInr, isActive: true }]
-              : []),
-            ...(bundle.bundlePriceUsd != null
-              ? [
-                  {
-                    currencyCode: "USD" as CurrencyCode,
-                    regularPrice: bundle.bundlePriceUsd,
-                    isDefault: true,
-                    isActive: true,
-                  },
-                ]
-              : []),
-          ];
+        : fixedBundlePrices(bundle, products, settings.customBundleDiscountPercentage);
 
     return {
       id: bundle.id,

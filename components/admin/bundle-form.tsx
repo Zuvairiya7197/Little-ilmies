@@ -18,6 +18,13 @@ import { uploadCover } from "@/lib/admin/upload-cover";
 const starterQuantities = Array.from({ length: 9 }, (_, index) => index + 2);
 const currencyCodes = Object.keys(CURRENCIES) as (keyof typeof CURRENCIES)[];
 
+const FIXED_PRICE_FIELDS = [
+  { field: "bundlePriceInr", currency: "INR" },
+  { field: "bundlePriceUsd", currency: "USD" },
+  { field: "bundlePriceGbp", currency: "GBP" },
+  { field: "bundlePriceAed", currency: "AED" },
+] as const;
+
 function defaultSizePrices() {
   return starterQuantities.map((quantity) => ({
     quantity,
@@ -277,36 +284,28 @@ export function BundleForm({
         </div>
         {bundleType === "FIXED" && (
           <>
-            <div className="w-36">
-              <label
-                htmlFor="bundle-price-inr"
-                className="mb-1.5 block text-sm font-semibold text-ink-600"
-              >
-                Price INR
-              </label>
-              <input
-                id="bundle-price-inr"
-                type="number"
-                step="0.01"
-                {...register("bundlePriceInr")}
-                className="admin-input"
-              />
-            </div>
-            <div className="w-36">
-              <label
-                htmlFor="bundle-price-usd"
-                className="mb-1.5 block text-sm font-semibold text-ink-600"
-              >
-                Price USD
-              </label>
-              <input
-                id="bundle-price-usd"
-                type="number"
-                step="0.01"
-                {...register("bundlePriceUsd")}
-                className="admin-input"
-              />
-            </div>
+            {FIXED_PRICE_FIELDS.map(({ field, currency }) => (
+              <div key={field} className="w-32">
+                <label
+                  htmlFor={`bundle-price-${currency.toLowerCase()}`}
+                  className="mb-1.5 block text-sm font-semibold text-ink-600"
+                >
+                  Price {currency}
+                </label>
+                <input
+                  id={`bundle-price-${currency.toLowerCase()}`}
+                  type="number"
+                  step="0.01"
+                  placeholder="Auto"
+                  {...register(field)}
+                  className="admin-input"
+                />
+              </div>
+            ))}
+            <p className="w-full text-xs text-ink-400">
+              Leave a currency empty and the shop shows the books&apos; total in that currency minus the
+              bundle discount ({customBundleDiscountPercentage}%).
+            </p>
           </>
         )}
         <label className="flex items-center gap-2.5 pb-2.5 text-sm font-semibold text-ink-600">

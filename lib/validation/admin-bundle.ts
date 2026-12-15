@@ -3,6 +3,12 @@ import { CURRENCIES } from "@/types/pricing";
 
 const supportedCurrencies = Object.keys(CURRENCIES) as [string, ...string[]];
 
+/** A fixed-bundle price box: empty means "no price set" (null), not 0. */
+const optionalBundlePrice = z.preprocess(
+  (value) => (value === "" || value === null || (typeof value === "number" && Number.isNaN(value)) ? null : value),
+  z.coerce.number().min(0, "Prices cannot be negative").nullable().optional()
+) as z.ZodType<number | null | undefined>;
+
 export const bundleSizePriceSchema = z.object({
   quantity: z.coerce.number().int().positive("Quantity must be greater than 0"),
   enabled: z.coerce.boolean(),
@@ -22,8 +28,10 @@ export const bundleFormSchema = z.object({
   description: z.string().trim().optional(),
   type: z.enum(["FIXED", "CUSTOM"]).default("FIXED"),
   isActive: z.coerce.boolean().default(true),
-  bundlePriceInr: z.coerce.number().min(0).optional(),
-  bundlePriceUsd: z.coerce.number().min(0).optional(),
+  bundlePriceInr: optionalBundlePrice,
+  bundlePriceUsd: optionalBundlePrice,
+  bundlePriceGbp: optionalBundlePrice,
+  bundlePriceAed: optionalBundlePrice,
   productIds: z.array(z.string()).min(2, "Select at least 2 products"),
   sizePrices: z.array(bundleSizePriceSchema).default([]),
 }).superRefine((value, ctx) => {
