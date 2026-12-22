@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db/prisma";
 import { coverThumbPath } from "@/lib/cover-thumb";
 import { listAllBlobStorageEntries, type BlobStorageEntry } from "@/lib/storage";
+import { testimonialFileKeys } from "@/lib/testimonials/files";
 
 /** Who uses a stored file and as what, e.g. "ABC Book" / "Colour PDF". */
 export interface StorageFileUse {
@@ -17,7 +18,7 @@ export interface StorageFileEntry extends BlobStorageEntry {
 }
 
 export interface StorageUsageGroup {
-  prefix: "pdfs" | "previews" | "rentals" | "covers" | "other";
+  prefix: "pdfs" | "previews" | "rentals" | "covers" | "testimonials" | "other";
   totalBytes: number;
   fileCount: number;
   orphanedBytes: number;
@@ -34,7 +35,7 @@ export interface StorageUsageReport {
 
 function prefixOf(pathname: string): StorageUsageGroup["prefix"] {
   const [first] = pathname.split("/");
-  if (first === "pdfs" || first === "previews" || first === "rentals" || first === "covers") return first;
+  if (first === "pdfs" || first === "previews" || first === "rentals" || first === "covers" || first === "testimonials") return first;
   return "other";
 }
 
@@ -49,7 +50,7 @@ function prefixOf(pathname: string): StorageUsageGroup["prefix"] {
  * itself — this is diagnostic only.
  */
 export async function getStorageUsageReport(): Promise<StorageUsageReport> {
-  const [entries, products, categories] = await Promise.all([
+  const [entries, products, categories, testimonials] = await Promise.all([
     listAllBlobStorageEntries(),
     prisma.product.findMany({
       select: {
@@ -64,6 +65,9 @@ export async function getStorageUsageReport(): Promise<StorageUsageReport> {
       },
     }),
     prisma.category.findMany({ select: { id: true, name: true, coverImage: true } }),
+    prisma.testimonial.findMany({
+      select: { id: true, authorName: true, imagePaths: true, videoPath: true, videoPosterPath: true },
+    }),
   ]);
 
   // pathname -> every place that points at it (a file can have several
@@ -101,8 +105,18 @@ export async function getStorageUsageReport(): Promise<StorageUsageReport> {
     }
   }
 
+  for (const testimonial of testimonials) {
+    for (const key of testimonialFileKeys(testimonial)) {
+      addUse(key, {
+        owner: `Testimonial: ${testimonial.authorName}`,
+        role: key.endsWith(".poster.webp") ? "Video thumbnail" : /\.(mp4|webm|mov)$/.test(key) ? "Video" : key.endsWith(".thumb.webp") ? "Photo (small copy)" : "Photo",
+        href: `/admin/testimonials/${testimonial.id}`,
+      });
+    }
+  }
+
   const groupMap = new Map<StorageUsageGroup["prefix"], StorageUsageGroup>();
-  for (const prefix of ["pdfs", "previews", "rentals", "covers", "other"] as const) {
+  for (const prefix of ["pdfs", "previews", "rentals", "covers", "testimonials", "other"] as const) {
     groupMap.set(prefix, { prefix, totalBytes: 0, fileCount: 0, orphanedBytes: 0, orphanedFiles: [], files: [] });
   }
 

@@ -22,6 +22,9 @@ export const reviewModerationSchema = z.object({
   seenUpdatedAt: z.string().datetime(),
 });
 
+/** Show (or stop showing) a live review on the homepage. */
+export const reviewFeatureSchema = z.object({ featured: z.boolean() }).strict();
+
 /** A review an admin types in for a parent who was given a free copy. */
 export const giftedReviewSchema = z.object({
   productId: z.string().min(1, "Choose the book"),

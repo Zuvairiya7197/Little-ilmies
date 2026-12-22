@@ -59,6 +59,7 @@ const popularTopics = [
 
 const helpLinks = [
   { label: "How It Works", href: "/about" },
+  { label: "Parent Reviews", href: "/reviews" },
   { label: "FAQs", href: "/contact" },
   { label: "Instant Download", href: "/digital-delivery-policy" },
   { label: "Printing Guide", href: "/digital-delivery-policy" },

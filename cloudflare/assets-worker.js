@@ -4,7 +4,9 @@
  * repeat requests don't count against B2's daily download allowance
  * (traffic from B2 to Cloudflare is also free — Bandwidth Alliance).
  *
- *  - covers/... and previews/...  are public (the shop shows them anyway).
+ *  - covers/..., previews/... and testimonials/... are public (the shop
+ *    shows them anyway). Testimonial videos are played with HTTP Range
+ *    requests (Safari/iPhone require them), answered from the edge copy.
  *  - pdfs/... (paid PDFs) and rentals/... (Rent & Read pages) are served
  *    ONLY for a link the site signed after its own login / purchase /
  *    active-rental checks (lib/storage/signed-assets.ts). Links expire
@@ -23,7 +25,7 @@
  * ASSETS_CDN_DOMAIN=assets.littleilmies.com (and ASSETS_SIGNING_SECRET).
  */
 
-const PUBLIC_KEY = /^(covers|previews)\/[A-Za-z0-9._\-/]+$/;
+const PUBLIC_KEY = /^(covers|previews|testimonials)\/[A-Za-z0-9._\-/]+$/;
 const PRIVATE_KEY = /^(pdfs|rentals)\/.+$/;
 const ONE_YEAR = 31536000;
 const THIRTY_DAYS = 2592000;
@@ -46,8 +48,14 @@ const worker = {
     let clientHeaders;
     let edgeTtl;
     if (PUBLIC_KEY.test(key)) {
-      clientHeaders = { "Cache-Control": `public, max-age=${ONE_YEAR}, immutable`, "Access-Control-Allow-Origin": "*" };
+      clientHeaders = {
+        "Cache-Control": `public, max-age=${ONE_YEAR}, immutable`,
+        "Access-Control-Allow-Origin": "*",
+        "Accept-Ranges": "bytes",
+      };
       edgeTtl = ONE_YEAR;
+      const range = request.headers.get("Range");
+      if (range) return servePublicRange(env, url, key, range, request.method, clientHeaders);
     } else if (PRIVATE_KEY.test(key)) {
       const download = url.searchParams.get("dl") ?? "";
       if (!(await isValidSignature(env, key, url.searchParams.get("exp"), download, url.searchParams.get("sig")))) {
@@ -96,38 +104,92 @@ export default worker;
  */
 async function fromCacheOrB2(env, ctx, url, key, edgeTtl) {
   const cache = caches.default;
-  const cacheKey = new Request(`${url.origin}/__cache/${encodeURIComponent(key)}`, { method: "GET" });
+  const cacheKey = edgeCacheKey(url, key);
   const cached = await cache.match(cacheKey);
   if (cached) {
     return { body: cached.body, contentType: cached.headers.get("Content-Type") ?? "application/octet-stream" };
   }
 
+  const fetched = await fetchFromB2(env, key);
+  if (fetched instanceof Response) return fetched;
+  const { upstream, contentType } = fetched;
+  const [forClient, forCache] = upstream.body.tee();
+  ctx.waitUntil(cache.put(cacheKey, edgeCopy(forCache, upstream, edgeTtl)));
+  return { body: forClient, contentType };
+}
+
+function edgeCacheKey(url, key) {
+  return new Request(`${url.origin}/__cache/${encodeURIComponent(key)}`, { method: "GET" });
+}
+
+/** What the edge cache stores. Content-Length lets it answer Range requests. */
+function edgeCopy(body, upstream, edgeTtl) {
+  const headers = {
+    "Content-Type": upstream.headers.get("Content-Type") ?? "application/octet-stream",
+    "Cache-Control": `public, max-age=${edgeTtl}`,
+  };
+  const length = upstream.headers.get("Content-Length");
+  if (length) headers["Content-Length"] = length;
+  return new Response(body, { headers });
+}
+
+/** GETs the file from B2; a Response is an error to send as-is. */
+async function fetchFromB2(env, key, extraHeaders) {
   let upstream;
   try {
-    upstream = await signedB2Get(env, key);
+    upstream = await signedB2Get(env, key, new Date(), extraHeaders);
   } catch (error) {
     console.error("B2 request failed", error);
     return plain("Temporarily unavailable", 503, { "Retry-After": "300" });
   }
-
   if (!upstream.ok) {
     if (upstream.status === 404) return plain("Not found", 404);
+    if (upstream.status === 416) return plain("Range not satisfiable", 416);
     // Log B2's reason (e.g. a daily cap) without caching the failure.
     console.error(`B2 returned ${upstream.status} for ${key}: ${await upstream.text()}`);
     return plain("Temporarily unavailable", 503, { "Retry-After": "300" });
   }
+  return { upstream, contentType: upstream.headers.get("Content-Type") ?? "application/octet-stream" };
+}
 
-  const contentType = upstream.headers.get("Content-Type") ?? "application/octet-stream";
-  const [forClient, forCache] = upstream.body.tee();
-  ctx.waitUntil(
-    cache.put(
-      cacheKey,
-      new Response(forCache, {
-        headers: { "Content-Type": contentType, "Cache-Control": `public, max-age=${edgeTtl}` },
-      })
-    )
-  );
-  return { body: forClient, contentType };
+/**
+ * A Range request (video playback) for a public file. The edge cache
+ * answers ranges itself (206) once it holds the whole file, so on a miss
+ * the file is fetched from B2 once, stored, and the range read back. Only
+ * if the cache won't keep it (too large) is the range sent to B2 directly.
+ */
+async function servePublicRange(env, url, key, range, method, clientHeaders) {
+  const cache = caches.default;
+  const cacheKey = edgeCacheKey(url, key);
+  const ranged = () => cache.match(new Request(cacheKey.url, { headers: { Range: range } }));
+
+  let hit = await ranged();
+  if (!hit) {
+    const fetched = await fetchFromB2(env, key);
+    if (fetched instanceof Response) return fetched;
+    await cache.put(cacheKey, edgeCopy(fetched.upstream.body, fetched.upstream, ONE_YEAR)).catch((error) => {
+      console.error(`Could not cache ${key}`, error);
+    });
+    hit = await ranged();
+  }
+
+  let source = hit;
+  if (!source) {
+    const direct = await fetchFromB2(env, key, { Range: range });
+    if (direct instanceof Response) return direct;
+    source = direct.upstream;
+  }
+
+  const headers = {
+    "Content-Type": source.headers.get("Content-Type") ?? "application/octet-stream",
+    "X-Content-Type-Options": "nosniff",
+    ...clientHeaders,
+  };
+  for (const name of ["Content-Range", "Content-Length"]) {
+    const value = source.headers.get(name);
+    if (value) headers[name] = value;
+  }
+  return new Response(method === "HEAD" ? null : source.body, { status: source.status, headers });
 }
 
 /** Same message and HMAC-SHA256 as lib/storage/signed-assets.ts. */
@@ -158,7 +220,8 @@ function plain(body, status, extraHeaders = {}) {
 // Minimal AWS Signature V4 for a single S3 GET (B2's S3-compatible API).
 // ---------------------------------------------------------------------------
 
-export async function signedB2Get(env, key, now = new Date()) {
+/** extraHeaders (e.g. Range) are sent unsigned, which S3/B2 accept. */
+export async function signedB2Get(env, key, now = new Date(), extraHeaders = {}) {
   const { url, headers } = await signS3Get({
     endpoint: env.B2_ENDPOINT,
     region: env.B2_REGION || "us-west-004",
@@ -168,7 +231,7 @@ export async function signedB2Get(env, key, now = new Date()) {
     secretAccessKey: env.B2_APP_KEY,
     now,
   });
-  return fetch(url, { headers });
+  return fetch(url, { headers: { ...headers, ...extraHeaders } });
 }
 
 export async function signS3Get({ endpoint, region, bucket, key, accessKeyId, secretAccessKey, now }) {

@@ -13,6 +13,8 @@ import { BookPreviewShowcase } from "@/components/store/home/book-preview-showca
 import { WhyParentsChoose } from "@/components/store/home/why-parents-choose";
 import { ExploreMore } from "@/components/store/home/explore-more";
 import { ParentCta } from "@/components/store/home/parent-cta";
+import { TestimonialsSection } from "@/components/store/home/testimonials-section";
+import { getHomepageTestimonials } from "@/lib/testimonials/queries";
 import {
   getActiveBundles,
   getFeaturedCategories,
@@ -34,11 +36,12 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [products, bundles, homepageSample, featuredCategories] = await Promise.all([
+  const [products, bundles, homepageSample, featuredCategories, testimonials] = await Promise.all([
     getPublishedProducts(),
     getActiveBundles(),
     getHomepageSampleProduct(),
     getFeaturedCategories(),
+    getHomepageTestimonials(),
   ]);
 
   return (
@@ -51,6 +54,11 @@ export default async function HomePage() {
       <Reveal>
         <BestSellers products={products} />
       </Reveal>
+      {testimonials.items.length > 0 && (
+        <Reveal>
+          <TestimonialsSection items={testimonials.items} summary={testimonials.summary} />
+        </Reveal>
+      )}
       <Reveal>
         <NewArrivals products={products} />
       </Reveal>

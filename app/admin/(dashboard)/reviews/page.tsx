@@ -4,6 +4,7 @@ import { Heart, Plus, Trophy } from "lucide-react";
 import { prisma } from "@/lib/db/prisma";
 import { StarRating } from "@/components/store/star-rating";
 import { ReviewModerationButtons } from "@/components/admin/review-moderation-buttons";
+import { ReviewFeatureButton } from "@/components/admin/review-feature-button";
 import { cn } from "@/lib/utils/cn";
 
 export const metadata: Metadata = {
@@ -57,7 +58,12 @@ export default async function AdminReviewsPage({ searchParams }: PageProps) {
       </div>
       <p className="mb-3 text-sm text-ink-400">
         Only buyers can review. Approving a review puts it on the book page and emails the buyer a one-use discount code
-        (one per order). Reward percentages are in Settings.
+        (one per order). Reward percentages are in Settings. &quot;Show on homepage&quot; adds a live review to the
+        homepage testimonials; Amazon reviews, WhatsApp screenshots and videos go in{" "}
+        <Link href="/admin/testimonials" className="font-semibold text-sage-700 hover:underline">
+          Testimonials
+        </Link>
+        .
       </p>
       <p className="mb-6 rounded-xl bg-gold-50 px-3 py-2 text-sm text-gold-700">
         <strong>Approve honest reviews even when they&apos;re negative.</strong> Reject only spam, abuse, personal
@@ -119,12 +125,15 @@ export default async function AdminReviewsPage({ searchParams }: PageProps) {
                   )}
                 </p>
               </div>
-              <ReviewModerationButtons
-                reviewId={review.id}
-                status={review.status}
-                updatedAt={review.updatedAt.toISOString()}
-                isGifted={review.source === "GIFTED"}
-              />
+              <div className="flex flex-col items-end gap-2">
+                <ReviewModerationButtons
+                  reviewId={review.id}
+                  status={review.status}
+                  updatedAt={review.updatedAt.toISOString()}
+                  isGifted={review.source === "GIFTED"}
+                />
+                {review.status === "APPROVED" && <ReviewFeatureButton reviewId={review.id} featured={review.featured} />}
+              </div>
             </li>
           ))}
           {reviews.length === 0 && (

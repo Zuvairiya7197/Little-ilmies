@@ -12,6 +12,8 @@ import { ProductFormatSelector } from "@/components/store/product-format-selecto
 import { ProductMobileAbout } from "@/components/store/product-mobile-about";
 import { RelatedBooks } from "@/components/store/related-books";
 import { ProductReviews } from "@/components/store/product-reviews";
+import { ProductTestimonials } from "@/components/store/testimonials/product-testimonials";
+import { getProductTestimonials } from "@/lib/testimonials/queries";
 import { getReviewRewardSettings } from "@/lib/settings/review-reward-settings";
 import { getRatingCounts, isFirstReviewerTaken } from "@/lib/reviews/queries";
 import { getCouponMinimums } from "@/lib/settings/coupon-settings";
@@ -71,12 +73,13 @@ export default async function ProductPage({ params }: PageProps) {
 
   if (!product) notFound();
 
-  const [relatedProducts, reviewRewards, ratingCounts, couponMinimums, firstReviewerTaken] = await Promise.all([
+  const [relatedProducts, reviewRewards, ratingCounts, couponMinimums, firstReviewerTaken, testimonials] = await Promise.all([
     getRelatedProductsBySlug(slug, 4),
     getReviewRewardSettings(),
     getRatingCounts(product.id),
     getCouponMinimums(),
     isFirstReviewerTaken(product.id),
+    getProductTestimonials(product.id).catch(() => []),
   ]);
 
   // One offer per purchasable PDF format, each with its own INR price.
@@ -165,6 +168,7 @@ export default async function ProductPage({ params }: PageProps) {
             couponMinimums={couponMinimums}
             firstReviewerTaken={firstReviewerTaken}
           />
+          <ProductTestimonials items={testimonials} />
         </div>
 
         <div className="mt-9 lg:mt-16">

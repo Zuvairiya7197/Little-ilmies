@@ -5,6 +5,13 @@ import { prisma } from "@/lib/db/prisma";
 import { requireAdminApi } from "@/lib/auth/require-admin-api";
 import { z } from "zod";
 import { isUploadedCoverPath } from "@/lib/catalog-assets";
+import {
+  TESTIMONIAL_IMAGE_TYPES,
+  TESTIMONIAL_MAX_IMAGE_BYTES,
+  TESTIMONIAL_MAX_VIDEO_BYTES,
+  TESTIMONIAL_VIDEO_TYPES,
+  isTestimonialKey,
+} from "@/lib/testimonials/assets";
 
 const MAX_PDF_SIZE = 100 * 1024 * 1024; // 100MB
 const MAX_PREVIEW_SIZE = 10 * 1024 * 1024; // 10MB per page
@@ -18,7 +25,7 @@ const MAX_COVER_SIZE = 5 * 1024 * 1024; // 5MB, already compressed in the browse
 
 const requestSchema = z
   .object({
-    kind: z.enum(["pdf", "preview", "rental", "cover"]),
+    kind: z.enum(["pdf", "preview", "rental", "cover", "testimonial"]),
     productId: z.string().min(1).optional(),
     // Category covers belong to a category instead of a book.
     categoryId: z.string().min(1).optional(),
@@ -29,7 +36,9 @@ const requestSchema = z
     fileSize: z.number().int().min(0),
   })
   .refine((body) =>
-    body.kind === "cover"
+    body.kind === "testimonial"
+      ? !body.productId && !body.categoryId && !body.bundleId
+      : body.kind === "cover"
       ? [body.productId, body.categoryId, body.bundleId].filter(Boolean).length === 1
       : Boolean(body.productId) && !body.categoryId && !body.bundleId
   );
@@ -64,6 +73,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid upload request." }, { status: 400 });
     }
     const { kind, productId, categoryId, bundleId, key, contentType, fileSize } = parsed.data;
+
+    // Testimonial photos/videos belong to no book; the key is a fresh UUID.
+    if (kind === "testimonial") {
+      if (!isTestimonialKey(key)) {
+        return NextResponse.json({ error: "Invalid upload path." }, { status: 400 });
+      }
+      const isVideo = /\.(mp4|webm|mov)$/.test(key);
+      const types: readonly string[] = isVideo ? TESTIMONIAL_VIDEO_TYPES : TESTIMONIAL_IMAGE_TYPES;
+      if (!types.includes(contentType)) {
+        return NextResponse.json({ error: "Unsupported file type." }, { status: 415 });
+      }
+      if (fileSize > (isVideo ? TESTIMONIAL_MAX_VIDEO_BYTES : TESTIMONIAL_MAX_IMAGE_BYTES)) {
+        return NextResponse.json(
+          { error: isVideo ? "Videos can be at most 50 MB. Please compress it first." : "Image is too large." },
+          { status: 413 }
+        );
+      }
+      const command = new PutObjectCommand({ Bucket: getB2Bucket(), Key: key, ContentType: contentType, ContentLength: fileSize });
+      // Large videos on slow connections need longer than a cover does.
+      const uploadUrl = await getSignedUrl(getB2Client(), command, { expiresIn: isVideo ? 1800 : 300 });
+      return NextResponse.json({ uploadUrl, key });
+    }
 
     const owner = categoryId
       ? await prisma.category.findUnique({ where: { id: categoryId }, select: { id: true } })

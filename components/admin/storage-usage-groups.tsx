@@ -11,6 +11,7 @@ const GROUP_LABELS: Record<StorageUsageGroup["prefix"], string> = {
   previews: "Free preview pages",
   rentals: "Rent & Read pages",
   covers: "Cover images",
+  testimonials: "Testimonial photos & videos",
   other: "Other files",
 };
 

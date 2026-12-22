@@ -238,6 +238,7 @@ model Product {
   downloads   Download[]
   rentals     RentalAccess[]
   reviews     Review[]
+  testimonials Testimonial[]
   bundles     BundleProduct[]
   customBundleSelections CustomBundleSelection[]
 
@@ -631,6 +632,8 @@ model Review {
   /// True when this was the book's first approved buyer review — it earns the
   /// bigger first-reviewer reward.
   isFirstReview Boolean @default(false)
+  /// Also shown in the homepage "What parents say" section (approved only).
+  featured  Boolean @default(false)
   approvedAt DateTime?
   rewardCouponId String? @unique
   /// The purchase this review's reward was issued for. Unique, so however
@@ -659,6 +662,55 @@ enum ReviewStatus {
 enum ReviewSource {
   BUYER
   GIFTED
+}
+
+/// What parents said about the shop outside its own review form: Amazon
+/// reviews, gifted copies, WhatsApp chats and other messages, with optional
+/// photos/screenshots and a video. Shown on the homepage and /reviews (and
+/// on the book's page when tied to one). Kept apart from Review so they
+/// never change a book's on-site rating.
+model Testimonial {
+  id           String            @id @default(cuid())
+  source       TestimonialSource
+  authorName   String
+  /// e.g. "Mum of 3 · Dubai".
+  authorDetail String?
+  /// 1–5, or null when the parent gave no star rating (a chat message).
+  rating       Int?
+  title        String?
+  body         String
+  /// The original (Amazon review, Instagram post…) so visitors can check it.
+  sourceUrl    String?
+  productId    String?
+  /// testimonials/<uuid>.webp (each with a .thumb.webp small copy).
+  imagePaths   String[]          @default([])
+  /// testimonials/<uuid>.mp4|webm|mov, uploaded straight to storage.
+  videoPath    String?
+  videoPosterPath String?
+  /// A YouTube video instead of an upload (uses no storage or bandwidth).
+  youtubeId    String?
+  /// When the parent wrote it.
+  givenAt      DateTime          @default(now())
+  isPublished  Boolean           @default(true)
+  /// Shown on the homepage, not only on /reviews.
+  featured     Boolean           @default(true)
+  /// Lower first, then newest.
+  sortOrder    Int               @default(0)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([isPublished, featured])
+  @@index([productId])
+  @@map("testimonials")
+}
+
+enum TestimonialSource {
+  AMAZON
+  GIFTED
+  WHATSAPP
+  CUSTOMER
 }
 
 /// Emails actually sent per UTC day, so optional emails can stop before the

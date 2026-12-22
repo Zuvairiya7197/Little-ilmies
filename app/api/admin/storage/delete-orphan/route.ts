@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import { requireAdminApi } from "@/lib/auth/require-admin-api";
 import { deleteBlobByPathname } from "@/lib/storage";
 import { z } from "zod";
+import { testimonialFileKeys } from "@/lib/testimonials/files";
 
 const deleteOrphanSchema = z.object({ pathname: z.string().min(1) });
 
@@ -41,10 +42,15 @@ export async function POST(request: NextRequest) {
       }),
       prisma.category.findFirst({ where: { coverImage: { in: coverPaths } }, select: { id: true } }),
     ]);
+    const testimonialMatch = pathname.startsWith("testimonials/")
+      ? (
+          await prisma.testimonial.findMany({ select: { imagePaths: true, videoPath: true, videoPosterPath: true } })
+        ).some((testimonial) => testimonialFileKeys(testimonial).includes(pathname))
+      : false;
 
-    if (productMatch || categoryMatch) {
+    if (productMatch || categoryMatch || testimonialMatch) {
       return NextResponse.json(
-        { error: "This file is still referenced by a product or category — refusing to delete." },
+        { error: "This file is still used by a product, category or testimonial — refusing to delete." },
         { status: 409 }
       );
     }

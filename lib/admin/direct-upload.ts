@@ -5,7 +5,7 @@
  */
 
 export interface PresignedUploadRequest {
-  kind: "pdf" | "preview" | "rental" | "cover";
+  kind: "pdf" | "preview" | "rental" | "cover" | "testimonial";
   /** The book the file belongs to. */
   productId?: string;
   /** For category covers instead of a book. */
