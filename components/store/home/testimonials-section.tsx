@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { TestimonialCard } from "@/components/store/testimonials/testimonial-card";
+import { TestimonialsCarousel } from "@/components/store/home/testimonials-carousel";
 import { TestimonialSummary } from "@/components/store/testimonials/testimonial-summary";
 import type { TestimonialItem, TestimonialSummary as Summary } from "@/types/testimonial";
 
 /** Homepage "What parents say": the testimonials and reviews picked for it.
- * Swipeable on phones, a masonry wall from tablets up. */
+ * One sliding row with arrows; the next card peeks in from the edge. */
 export function TestimonialsSection({ items, summary }: { items: TestimonialItem[]; summary: Summary }) {
   if (items.length === 0) return null;
 
@@ -27,13 +27,7 @@ export function TestimonialsSection({ items, summary }: { items: TestimonialItem
           </div>
         </div>
 
-        <ul className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 xs:scroll-px-5 sm:scroll-px-6 md:scroll-px-0 items-start gap-4 overflow-x-auto px-4 pb-2 xs:-mx-5 xs:px-5 sm:-mx-6 sm:px-6 md:mx-0 md:mt-8 md:block md:columns-2 md:gap-5 md:overflow-visible md:px-0 lg:columns-3">
-          {items.map((item) => (
-            <li key={item.id} className="w-[85%] max-w-sm shrink-0 snap-start xs:w-[80%] md:mb-5 md:w-auto md:max-w-none md:break-inside-avoid">
-              <TestimonialCard item={item} />
-            </li>
-          ))}
-        </ul>
+        <TestimonialsCarousel items={items} />
 
         <div className="mt-6 flex flex-col items-center gap-3 text-center md:mt-4">
           <Link href="/reviews" className="btn-secondary">

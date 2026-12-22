@@ -5,7 +5,12 @@ import Link from "next/link";
 import { BookOpen, ExternalLink, Quote } from "lucide-react";
 import { StarRating } from "@/components/store/star-rating";
 import { SourceBadge, sourceInfo } from "@/components/store/testimonials/testimonial-source";
-import { TestimonialPhotos, TestimonialVideo, TestimonialYoutube } from "@/components/store/testimonials/testimonial-media";
+import {
+  TestimonialMediaSlider,
+  TestimonialPhotos,
+  TestimonialVideo,
+  TestimonialYoutube,
+} from "@/components/store/testimonials/testimonial-media";
 import { cn } from "@/lib/utils/cn";
 import type { TestimonialItem } from "@/types/testimonial";
 
@@ -28,6 +33,9 @@ export function TestimonialCard({ item, showProduct = true, className }: { item:
   const bodyRef = useRef<HTMLParagraphElement>(null);
   const label = `${item.authorName}'s ${sourceInfo[item.kind].label.toLowerCase()}`;
   const isGifted = item.kind === "gifted" || item.kind === "gifted-review";
+  // A video plus photos, or several photos, share one slider at the top.
+  const mediaCount = (item.video || item.youtubeId ? 1 : 0) + item.images.length;
+  const slider = mediaCount > 1;
 
   useLayoutEffect(() => {
     const el = bodyRef.current;
@@ -36,7 +44,9 @@ export function TestimonialCard({ item, showProduct = true, className }: { item:
 
   return (
     <article className={cn("relative flex flex-col gap-3.5 rounded-3xl bg-cream-50 p-5 shadow-soft ring-1 ring-ink-100/70", className)}>
-      {item.video ? (
+      {slider ? (
+        <TestimonialMediaSlider video={item.video} youtubeId={item.youtubeId} images={item.images} label={label} />
+      ) : item.video ? (
         <TestimonialVideo src={item.video.src} poster={item.video.poster} label={label} />
       ) : item.youtubeId ? (
         <TestimonialYoutube id={item.youtubeId} label={label} />
@@ -73,7 +83,7 @@ export function TestimonialCard({ item, showProduct = true, className }: { item:
         </div>
       )}
 
-      <TestimonialPhotos images={item.images} label={label} />
+      {!slider && <TestimonialPhotos images={item.images} label={label} />}
 
       <footer className="mt-auto flex flex-col gap-2 border-t border-ink-100 pt-3.5">
         <div className="flex items-center gap-3">

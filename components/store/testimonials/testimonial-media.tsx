@@ -11,11 +11,27 @@ import type { TestimonialImage } from "@/types/testimonial";
 
 /** Shows the poster only; the video file starts loading when it's played,
  * so the page never downloads videos nobody watches. */
-export function TestimonialVideo({ src, poster, label }: { src: string; poster: string | null; label: string }) {
+export function TestimonialVideo({
+  src,
+  poster,
+  label,
+  active = true,
+  className,
+}: {
+  src: string;
+  poster: string | null;
+  label: string;
+  /** False when a slider moves away from it: the video stops. */
+  active?: boolean;
+  className?: string;
+}) {
   const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!active) setPlaying(false);
+  }, [active]);
 
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink-700">
+    <div className={cn("relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink-700", className)}>
       {playing ? (
         <video
           src={src}
@@ -52,8 +68,11 @@ export function TestimonialVideo({ src, poster, label }: { src: string; poster: 
 }
 
 /** YouTube's privacy-enhanced player, loaded only when the visitor taps play. */
-export function TestimonialYoutube({ id, label }: { id: string; label: string }) {
+export function TestimonialYoutube({ id, label, active = true }: { id: string; label: string; active?: boolean }) {
   const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!active) setPlaying(false);
+  }, [active]);
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-2xl bg-ink-700">
@@ -229,6 +248,138 @@ function Lightbox({
           </p>
         </>
       )}
+    </div>
+  );
+}
+
+type Slide =
+  | { type: "video"; src: string; poster: string | null }
+  | { type: "youtube"; id: string }
+  | { type: "image"; image: TestimonialImage; index: number };
+
+/** A card's video and photos. With more than one, they become a swipeable
+ * slider, one at a time, with arrows, dots and a counter. */
+export function TestimonialMediaSlider({
+  video,
+  youtubeId,
+  images,
+  label,
+}: {
+  video: { src: string; poster: string | null } | null;
+  youtubeId: string | null;
+  images: TestimonialImage[];
+  label: string;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+
+  const slides: Slide[] = [
+    ...(video ? [{ type: "video" as const, src: video.src, poster: video.poster }] : []),
+    ...(!video && youtubeId ? [{ type: "youtube" as const, id: youtubeId }] : []),
+    ...images.map((image, index) => ({ type: "image" as const, image, index })),
+  ];
+  const count = slides.length;
+
+  const onScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const children = Array.from(track.children) as HTMLElement[];
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) {
+      setActive(children.length - 1);
+      return;
+    }
+    let best = 0;
+    children.forEach((child, i) => {
+      if (Math.abs(child.offsetLeft - track.scrollLeft) < Math.abs(children[best].offsetLeft - track.scrollLeft)) best = i;
+    });
+    setActive(best);
+  }, []);
+
+  const goTo = useCallback((index: number) => {
+    const track = trackRef.current;
+    const child = track?.children[index] as HTMLElement | undefined;
+    if (track && child) track.scrollTo({ left: child.offsetLeft, behavior: "smooth" });
+  }, []);
+
+  return (
+    <div className="relative" role="group" aria-roledescription="carousel" aria-label={`Photos and video from ${label}`}>
+      <div
+        ref={trackRef}
+        onScroll={onScroll}
+        className="no-scrollbar relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl"
+      >
+        {slides.map((slide, i) => (
+          <div
+            key={i}
+            className="relative aspect-[4/5] w-full shrink-0 snap-start overflow-hidden bg-ink-700"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${count}`}
+          >
+            {slide.type === "video" ? (
+              <TestimonialVideo src={slide.src} poster={slide.poster} label={label} active={active === i} className="h-full" />
+            ) : slide.type === "youtube" ? (
+              <div className="flex h-full items-center">
+                <div className="w-full">
+                  <TestimonialYoutube id={slide.id} label={label} active={active === i} />
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setOpen(slide.index)}
+                className="group absolute inset-0 block h-full w-full bg-cream-200"
+                aria-label={`View photo ${slide.index + 1} of ${images.length} from ${label}`}
+              >
+                <Thumb image={slide.image} className="h-full w-full object-cover object-top" />
+                <span className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900/40 to-transparent" aria-hidden="true" />
+                <span className="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded-full bg-cream-50/90 px-2.5 py-1 text-[11px] font-semibold text-ink-600 shadow-soft">
+                  <Expand className="h-3 w-3" aria-hidden="true" />
+                  View full
+                </span>
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-ink-900/60 px-2.5 py-0.5 text-[11px] font-semibold text-cream-50 backdrop-blur-sm">
+        {active + 1} / {count}
+      </span>
+
+      {[-1, 1].map((by) => {
+        const target = active + by;
+        if (target < 0 || target >= count) return null;
+        return (
+          <button
+            key={by}
+            type="button"
+            onClick={() => goTo(target)}
+            className={cn(
+              "absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-cream-50/95 text-ink-600 shadow-lifted transition-transform hover:scale-105",
+              by < 0 ? "left-2" : "right-2"
+            )}
+            aria-label={by < 0 ? "Previous photo" : "Next photo"}
+          >
+            {by < 0 ? <ChevronLeft className="h-5 w-5" aria-hidden="true" /> : <ChevronRight className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        );
+      })}
+
+      <div className="mt-2 flex justify-center gap-1.5">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => goTo(i)}
+            className={cn("h-1.5 rounded-full transition-all", i === active ? "w-5 bg-ink-500" : "w-1.5 bg-ink-200 hover:bg-ink-300")}
+            aria-label={`Show ${i + 1} of ${count}`}
+            aria-current={i === active}
+          />
+        ))}
+      </div>
+
+      {open !== null && <Lightbox images={images} start={open} label={label} onClose={() => setOpen(null)} />}
     </div>
   );
 }
