@@ -18,6 +18,36 @@ export function BooksMegaMenu({
   const booksMenuSections = getBooksMenuSections(categories);
   const [panelLeft, setPanelLeft] = useState(0);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  // A short delay before closing, so the menu stays open while the pointer moves from the button to the panel.
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // True when the menu was just opened by hovering, so the click that follows does not close it again.
+  const openedByHover = useRef(false);
+
+  const cancelClose = useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+
+  const openMenu = useCallback(() => {
+    cancelClose();
+    setOpen(true);
+  }, [cancelClose]);
+
+  const closeMenu = useCallback(() => {
+    cancelClose();
+    openedByHover.current = false;
+    setOpen(false);
+  }, [cancelClose]);
+
+  const scheduleClose = useCallback(() => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      setOpen(false);
+    }, 250);
+  }, [cancelClose]);
 
   const updatePanelPosition = useCallback(() => {
     const wrapper = wrapperRef.current;
@@ -32,11 +62,11 @@ export function BooksMegaMenu({
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
-      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!wrapperRef.current?.contains(event.target as Node)) closeMenu();
     }
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") closeMenu();
     }
 
     window.addEventListener("resize", updatePanelPosition);
@@ -46,8 +76,9 @@ export function BooksMegaMenu({
       window.removeEventListener("resize", updatePanelPosition);
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      cancelClose();
     };
-  }, [updatePanelPosition]);
+  }, [updatePanelPosition, closeMenu, cancelClose]);
 
   useEffect(() => {
     if (open) updatePanelPosition();
@@ -57,14 +88,29 @@ export function BooksMegaMenu({
     <div
       ref={wrapperRef}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
+        if (!open) openedByHover.current = true;
+        openMenu();
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") scheduleClose();
+      }}
     >
       <button
         type="button"
         aria-expanded={open}
         aria-controls="books-mega-menu"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          // After a hover has opened the menu, a click keeps it open instead of closing it.
+          if (openedByHover.current) {
+            openedByHover.current = false;
+            openMenu();
+            return;
+          }
+          if (open) closeMenu();
+          else openMenu();
+        }}
         onFocus={updatePanelPosition}
         aria-current={active ? "page" : undefined}
         className={`tap-target flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 hover:bg-cream-50 hover:shadow-clay-sm ${
@@ -78,7 +124,7 @@ export function BooksMegaMenu({
       <div
         id="books-mega-menu"
         style={{ left: panelLeft }}
-        className={`absolute left-0 top-full z-50 mt-2 w-[min(820px,calc(100vw-2rem))] transition-all duration-200 ${
+        className={`absolute left-0 top-full z-50 w-[min(820px,calc(100vw-2rem))] pt-2 transition-all duration-200 ${
           open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
@@ -93,7 +139,7 @@ export function BooksMegaMenu({
                 <p className="text-xs text-ink-400">Find resources by topic, activity, or age.</p>
               </div>
             </div>
-            <Link href="/shop" onClick={() => setOpen(false)} className="hidden text-sm font-semibold text-sage-700 underline-offset-4 hover:underline xl:block">
+            <Link href="/shop" onClick={closeMenu} className="hidden text-sm font-semibold text-sage-700 underline-offset-4 hover:underline xl:block">
               View all books
             </Link>
           </div>
@@ -103,7 +149,7 @@ export function BooksMegaMenu({
               <div key={section.title}>
                 <Link
                   href={section.href}
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="font-display text-sm font-bold leading-tight text-ink-700 transition-colors hover:text-sage-700"
                 >
                   {section.title}
@@ -113,7 +159,7 @@ export function BooksMegaMenu({
                     <li key={`${section.title}-${link.label}`}>
                       <Link
                         href={link.href}
-                        onClick={() => setOpen(false)}
+                        onClick={closeMenu}
                         className="block rounded-lg px-2 py-1 text-xs font-medium leading-tight text-ink-400 transition-colors hover:bg-cream-100 hover:text-ink-700"
                       >
                         {link.label}
