@@ -17,10 +17,10 @@ export function TestimonialSummary({ summary, compact = false }: { summary: Summ
   const sources = order.filter(({ key }) => (summary.counts[key] ?? 0) > 0);
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl bg-cream-50 p-4 shadow-soft ring-1 ring-ink-100/70 xs:p-5">
+    <div className="flex min-w-0 flex-col gap-3 rounded-3xl bg-cream-50 p-4 shadow-soft ring-1 ring-ink-100/70 xs:p-5">
       {summary.averageRating !== null && (
         <div className="flex items-center gap-3">
-          <span className="font-display text-4xl font-bold leading-none text-ink-700">{summary.averageRating.toFixed(1)}</span>
+          <span className="font-display text-3xl font-bold leading-none text-ink-700 xs:text-4xl">{summary.averageRating.toFixed(1)}</span>
           <div>
             <StarRating rating={summary.averageRating} size="md" />
             <p className="mt-1 text-xs text-ink-400">
@@ -30,12 +30,15 @@ export function TestimonialSummary({ summary, compact = false }: { summary: Summ
         </div>
       )}
       {!compact && sources.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Where these reviews come from">
+        <ul
+          className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 xs:-mx-5 xs:px-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+          aria-label="Where these reviews come from"
+        >
           {sources.map(({ key, one, many }) => {
             const count = summary.counts[key] ?? 0;
             const { icon: Icon, className } = sourceInfo[key];
             return (
-              <li key={key} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold", className)}>
+              <li key={key} className={cn("inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold", className)}>
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 {count} {count === 1 ? one : many}
               </li>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Heart, ShieldCheck } from "lucide-react";
 import { TestimonialsCarousel } from "@/components/store/home/testimonials-carousel";
 import { TestimonialSummary } from "@/components/store/testimonials/testimonial-summary";
 import type { TestimonialItem, TestimonialSummary as Summary } from "@/types/testimonial";
@@ -10,16 +10,20 @@ export function TestimonialsSection({ items, summary }: { items: TestimonialItem
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="testimonials-heading" className="border-y border-ink-100 bg-cream-100 py-10 md:py-14">
+    <section aria-labelledby="testimonials-heading" className="border-y border-ink-100 bg-cream-100 py-8 xs:py-10 md:py-14">
       <div className="container-content">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-5">
           <div className="max-w-xl">
-            <p className="section-eyebrow">Real families, real words</p>
-            <h2 id="testimonials-heading" className="mt-2 font-display text-2xl font-semibold text-ink-700 md:text-3xl">
+            <p className="section-eyebrow flex items-center gap-1.5">
+              <Heart className="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true" />
+              From our families, with love
+              <Heart className="hidden h-3.5 w-3.5 shrink-0 fill-current xs:block" aria-hidden="true" />
+            </p>
+            <h2 id="testimonials-heading" className="mt-2 font-display text-[1.375rem] font-semibold leading-tight text-ink-700 xs:text-2xl md:text-3xl">
               What parents are saying
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-400 md:text-base">
-              Reviews from Amazon, our own verified buyers, and messages parents sent us, shared just as they wrote them.
+              Honest words from Amazon reviews, verified buyers and WhatsApp messages, shared just as parents wrote them.
             </p>
           </div>
           <div className="md:w-[22rem] md:shrink-0">

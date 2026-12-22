@@ -43,7 +43,7 @@ export function TestimonialCard({ item, showProduct = true, className }: { item:
   }, [expanded, item.body]);
 
   return (
-    <article className={cn("relative flex flex-col gap-3.5 rounded-3xl bg-cream-50 p-5 shadow-soft ring-1 ring-ink-100/70", className)}>
+    <article className={cn("relative flex flex-col gap-3.5 rounded-3xl bg-cream-50 p-4 shadow-soft xs:p-5 ring-1 ring-ink-100/70", className)}>
       {slider ? (
         <TestimonialMediaSlider video={item.video} youtubeId={item.youtubeId} images={item.images} label={label} />
       ) : item.video ? (
