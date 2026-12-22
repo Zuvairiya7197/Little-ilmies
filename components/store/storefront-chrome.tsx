@@ -50,10 +50,14 @@ export function StorefrontChrome({
       <SiteHeader showRentAndRead={showRentAndRead} categories={categories} activeSale={activeSale}
         welcomeDiscountPercentage={welcomeDiscountPercentage}
       />
-      <main id="main-content" className="flex-1">
+      {/* overflow-x-clip: anything wider than the screen is cut off here rather
+          than letting the page slide sideways on phones (iOS Safari ignores
+          overflow on <html>/<body>). "clip", unlike "hidden", keeps sticky
+          elements inside working. */}
+      <main id="main-content" className="flex-1 overflow-x-clip">
         {children}
       </main>
-      <div className="pb-20 xl:pb-0">
+      <div className="overflow-x-clip pb-20 xl:pb-0">
         <SiteFooter />
       </div>
       <MobileBottomNav />
