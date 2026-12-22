@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "@/components/ui/app-image";
+import { Book3D } from "@/components/ui/book-3d";
+import { isPrintableKit } from "@/lib/product-kind";
 import Link from "next/link";
 import { BookOpen, Clock, ShoppingBag } from "lucide-react";
 import { getRentAndReadProducts } from "@/lib/db/catalog";
@@ -80,19 +82,31 @@ export default async function RentAndReadPage() {
             return (
               <article
                 key={product.id}
-                className="flex flex-col overflow-hidden rounded-2xl bg-cream-50 shadow-clay transition-transform duration-300 hover:-translate-y-1"
+                className="group flex flex-col overflow-hidden rounded-2xl bg-cream-50 shadow-clay transition-transform duration-300 hover:-translate-y-1"
               >
+                {/* Same cover as the shop's cards: a standing 3D book, or a
+                    flat photo for printable kits. */}
                 <Link
                   href={`/product/${product.slug}`}
-                  className="relative block aspect-[3/4] bg-cream-100 p-4 xs:p-5 lg:aspect-[4/3] lg:p-4"
+                  className="relative block aspect-[3/4] overflow-hidden bg-cream-100 lg:aspect-[4/3]"
                 >
-                  <Image
-                    src={product.coverImage}
-                    alt={`${product.title} cover`}
-                    fill
-                    sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
-                    className="object-contain p-4 xs:p-5 lg:p-4"
-                  />
+                  {isPrintableKit(product) ? (
+                    <Image
+                      src={product.coverImage}
+                      alt={`${product.title} printable kit`}
+                      fill
+                      sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <Book3D
+                      src={product.coverImage}
+                      alt={`${product.title} book cover`}
+                      sizes="(max-width: 480px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 18vw"
+                      maxWidth={70}
+                      maxHeight={80}
+                    />
+                  )}
                 </Link>
                 <div className="flex flex-1 flex-col p-3 sm:p-4">
                   <h2 className="line-clamp-2 min-h-[2.75rem] font-display text-base font-semibold leading-snug text-ink-700">
