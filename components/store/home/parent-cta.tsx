@@ -53,15 +53,16 @@ export function ParentCta() {
             </Link>
           </div>
 
-          <div className="relative mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-4 xs:gap-x-6 md:gap-x-8">
+          {/* Phones: a 2 x 2 grid. Tablets and up: the row with dividers, as before. */}
+          <div className="relative -mx-2 mt-9 grid grid-cols-2 gap-2 xs:-mx-4 xs:gap-2.5 md:mx-auto md:flex md:max-w-none md:flex-wrap md:items-center md:justify-center md:gap-x-8 md:gap-y-4">
             {trustPoints.map(({ label, icon: Icon }, i) => (
-              <div key={label} className="flex items-center gap-4">
-                {i > 0 && <span className="hidden h-8 w-px bg-cream-50/20 xs:block" aria-hidden="true" />}
-                <div className="flex items-center gap-2.5 rounded-full bg-ink-700/35 px-3 py-2 backdrop-blur-sm">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-50/15">
+              <div key={label} className="flex min-w-0 items-center gap-4">
+                {i > 0 && <span className="hidden h-8 w-px bg-cream-50/20 md:block" aria-hidden="true" />}
+                <div className="flex h-full w-full min-w-0 items-center gap-2 rounded-2xl bg-ink-700/35 px-2 py-2 backdrop-blur-sm xs:px-2.5 md:h-auto md:w-auto md:gap-2.5 md:rounded-full md:px-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-50/15 md:h-9 md:w-9">
                     <Icon className="h-4 w-4 text-cream-50" aria-hidden="true" />
                   </span>
-                  <span className="whitespace-pre-line text-left text-xs font-medium leading-tight text-cream-100/90 xs:text-sm">
+                  <span className="whitespace-pre-line text-left text-xs font-medium leading-tight text-cream-100/90 xs:text-[13px] md:text-sm">
                     {label}
                   </span>
                 </div>
