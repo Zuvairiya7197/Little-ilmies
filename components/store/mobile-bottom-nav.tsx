@@ -41,7 +41,7 @@ export function MobileBottomNav() {
     <nav
       aria-label="Primary mobile"
       style={{ minHeight: "var(--mobile-nav-height)" }}
-      className="safe-bottom fixed inset-x-0 bottom-0 z-50 flex border-t border-ink-100 bg-cream-50/95 shadow-lifted backdrop-blur xl:hidden"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-50 flex border-t border-ink-100 bg-cream-50/95 shadow-lifted backdrop-blur lg:hidden"
     >
       <Link href="/" className={tabClass(isActive("/") && pathname === "/")}>
         <Home className="h-6 w-6 sm:h-8 sm:w-8" aria-hidden={true} />

@@ -57,7 +57,7 @@ export function StorefrontChrome({
       <main id="main-content" className="flex-1 overflow-x-clip">
         {children}
       </main>
-      <div className="overflow-x-clip pb-20 xl:pb-0">
+      <div className="overflow-x-clip pb-20 lg:pb-0">
         <SiteFooter />
       </div>
       <MobileBottomNav />
