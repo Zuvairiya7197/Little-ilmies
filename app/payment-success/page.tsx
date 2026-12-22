@@ -24,7 +24,7 @@ export default async function PaymentSuccessPage({ searchParams }: PageProps) {
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </span>
 
-        <h1 className="mt-5 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+        <h1 className="heading-page mt-5 font-semibold text-ink-700">
           Thank you!
         </h1>
         <p className="mt-2 text-sm font-semibold text-sage-700">Payment Successful</p>

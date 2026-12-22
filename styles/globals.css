@@ -225,6 +225,68 @@
     @apply text-xs font-semibold uppercase tracking-[0.2em] text-sage-600;
   }
 
+  /*
+   * One heading scale for the whole store, stepping up from phone (default)
+   * to tablet (md) to computer (xl). Use these instead of text-* sizes on
+   * headings so every page and section matches. Colour and weight stay on
+   * the element.
+   *   heading-display  home and About headlines        30 / 44 / 52px
+   *   heading-page     a page's title (h1)              28 / 34 / 40px
+   *   heading-section  a section of a page (h2)         24 / 28 / 30px
+   *   heading-block    a block or card group inside one 18 / 20 / 20px
+   */
+  .heading-display {
+    @apply font-display;
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+  .heading-page {
+    @apply font-display;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .heading-section {
+    @apply font-display;
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+  .heading-block {
+    @apply font-display;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+  @media (min-width: theme("screens.md")) {
+    .heading-display {
+      font-size: 2.75rem;
+      line-height: 1.1;
+    }
+    .heading-page {
+      font-size: 2.125rem;
+      line-height: 1.18;
+    }
+    .heading-section {
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    .heading-block {
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+  }
+  @media (min-width: theme("screens.xl")) {
+    .heading-display {
+      font-size: 3.25rem;
+      line-height: 1.05;
+    }
+    .heading-page {
+      font-size: 2.5rem;
+      line-height: 1.15;
+    }
+    .heading-section {
+      font-size: 1.875rem;
+    }
+  }
+
   /* Admin dashboard form controls */
   .admin-input {
     @apply tap-target w-full rounded-xl border-0 bg-cream-100 px-4 text-base text-ink-600 shadow-clay-pressed transition-shadow duration-200 focus-visible:shadow-clay-pressed;
@@ -243,7 +305,7 @@
 
   /* Legal/info page body content */
   .prose-legal h2 {
-    @apply mt-2 font-display text-xl font-semibold text-ink-700;
+    @apply heading-block mt-2 font-semibold text-ink-700;
   }
   .prose-legal h3 {
     @apply -mb-2 font-display text-base font-semibold text-ink-600;

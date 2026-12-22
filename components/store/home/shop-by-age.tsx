@@ -28,7 +28,7 @@ export function ShopByAge() {
             <ShoppingBag className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
             Shop by Age
           </span>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-ink-700">
+          <h2 className="heading-section mt-2 font-semibold text-ink-700">
             Books for every age &amp; stage
           </h2>
         </div>
@@ -38,7 +38,7 @@ export function ShopByAge() {
             <ShoppingBag className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
             Shop by Age
           </span>
-          <h2 className="mt-3 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+          <h2 className="heading-section mt-3 font-semibold text-ink-700">
             Books for every age &amp; stage
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-400 xs:text-base">

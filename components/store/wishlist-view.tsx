@@ -70,7 +70,7 @@ export function WishlistView({ products }: { products: ProductSummary[] }) {
             <span className="mt-0 flex h-7 w-7 items-center justify-center rounded-full bg-ink-500 text-cream-50 shadow-clay-primary">
               <Heart className="h-3.5 w-3.5 fill-cream-50" aria-hidden="true" />
             </span>
-            <h1 className="mt-2 font-display text-sm font-bold text-ink-700 xs:text-sm">
+            <h1 className="heading-block mt-2 font-bold text-ink-700">
               Your wishlist is empty
             </h1>
             <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink-400">
@@ -150,7 +150,7 @@ export function WishlistView({ products }: { products: ProductSummary[] }) {
             <Heart className="h-5 w-5 sm:h-6 sm:w-6 xl:h-4 xl:w-4" aria-hidden="true" />
             My Wishlist
           </p>
-          <h1 className="mt-5 max-w-md font-display text-[1.7rem] font-bold leading-tight text-ink-700 xl:mt-2 xl:text-4xl">
+          <h1 className="heading-page mt-5 max-w-md font-bold text-ink-700 xl:mt-2">
             Books you love, all in one place
           </h1>
           <p className="mt-4 max-w-sm text-sm font-medium leading-relaxed text-ink-500 xl:mt-2 xl:text-sm xl:text-ink-400">
@@ -199,7 +199,7 @@ export function WishlistView({ products }: { products: ProductSummary[] }) {
               </Link>
 
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-blossom-500 sm:text-base xl:text-[10px]">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-blossom-500 sm:text-base xl:text-[11px]">
                   {item.categoryName}
                 </p>
                 <Link href={`/product/${item.slug}`}>

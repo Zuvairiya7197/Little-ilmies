@@ -32,7 +32,7 @@ export function ParentCta() {
               <span className="h-px w-10 bg-cream-50/30" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-6 font-display text-2xl font-semibold text-cream-50 xs:text-3xl md:text-4xl">
+            <h2 className="heading-section mt-6 font-semibold text-cream-50">
               Start building your child&apos;s Islamic learning library today.
             </h2>
 

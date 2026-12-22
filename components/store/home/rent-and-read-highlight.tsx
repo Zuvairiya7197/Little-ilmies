@@ -26,7 +26,7 @@ export function RentAndReadHighlight({ products }: { products: ProductSummary[] 
               <p className="section-eyebrow whitespace-nowrap text-ink-300">Rent &amp; Read</p>
               <span className="h-px w-24 bg-ink-100 xs:w-36" aria-hidden="true" />
             </div>
-            <h2 id="rent-read-heading" className="mt-3 max-w-xl font-display text-2xl font-bold leading-tight text-ink-700 xs:text-3xl md:text-4xl">
+            <h2 id="rent-read-heading" className="heading-section mt-3 max-w-xl font-bold text-ink-700">
               Not ready to buy? Read it first.
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-400 xs:text-base">

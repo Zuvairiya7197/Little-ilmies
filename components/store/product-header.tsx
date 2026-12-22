@@ -28,7 +28,7 @@ export function ProductHeader({ product }: { product: ProductDetail }) {
         >
           {product.category.name}
         </Link>
-        <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-ink-700 sm:text-4xl">
+        <h1 className="heading-page mt-4 font-bold text-ink-700">
           {product.title}
         </h1>
         <p className="mt-5 text-xl text-ink-400">
@@ -47,7 +47,7 @@ export function ProductHeader({ product }: { product: ProductDetail }) {
         <span className="inline-flex items-center rounded-full bg-sage-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-sage-700">
           {product.category.name}
         </span>
-        <h1 className="mt-3 font-display text-3xl font-bold leading-tight text-ink-700 xs:text-4xl">
+        <h1 className="heading-page mt-3 font-bold text-ink-700">
           {product.title}
         </h1>
 

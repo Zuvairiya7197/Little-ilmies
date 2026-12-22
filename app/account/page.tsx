@@ -132,7 +132,7 @@ export default async function AccountPage() {
 
       <div className="container-content relative">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-display text-xl font-bold text-ink-700 xs:text-2xl xl:text-4xl">
+          <h1 className="heading-page font-bold text-ink-700">
             My Account <span className="text-blossom-400">⌁</span>
           </h1>
           <p className="mt-3 break-all text-xs font-semibold leading-relaxed text-ink-400 xs:text-sm xl:mt-3 xl:break-normal xl:text-sm">

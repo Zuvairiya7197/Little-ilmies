@@ -129,14 +129,14 @@ export function ShopView({
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-ink-700">
+            <h1 className="heading-page mt-2 font-bold text-ink-700">
               What families are reading now
             </h1>
             <p className="mt-2 text-sm text-ink-400">Loved by parents. Cherished by little hearts.</p>
           </div>
         ) : (
           <div className="md:hidden">
-            <h1 className="inline-flex items-center gap-2 font-display text-3xl font-bold text-ink-700 xs:text-4xl">
+            <h1 className="heading-page inline-flex items-center gap-2 font-bold text-ink-700">
               {displayedTitle}
               <Sparkles className="h-6 w-6 text-lemon-400" aria-hidden="true" />
             </h1>
@@ -152,7 +152,7 @@ export function ShopView({
         )}
 
         <div className="hidden md:block">
-          <h1 className="inline-flex items-center gap-2 font-display text-3xl font-bold text-ink-700 xs:text-4xl">
+          <h1 className="heading-page inline-flex items-center gap-2 font-bold text-ink-700">
             {displayedTitle}
             <Sparkles className="h-6 w-6 text-lemon-400" aria-hidden="true" />
           </h1>
@@ -218,7 +218,7 @@ export function ShopView({
               </span>
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold leading-tight text-ink-600 xs:text-xs">{label}</p>
-                <p className="mt-0.5 hidden text-[10px] leading-tight text-ink-300 xs:block">{badgeDescription}</p>
+                <p className="mt-0.5 hidden text-[11px] leading-tight text-ink-300 xs:block">{badgeDescription}</p>
               </div>
             </div>
           ))}

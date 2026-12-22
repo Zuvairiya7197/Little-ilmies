@@ -27,7 +27,7 @@ export default async function RentalsPage() {
 
       <div className="mt-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-ink-700">Rent & Read</h1>
+          <h1 className="heading-page font-bold text-ink-700">Rent & Read</h1>
           <p className="mt-2 text-sm font-medium text-ink-400">Your temporary online reading access.</p>
         </div>
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-50 text-sage-700 shadow-soft">
@@ -37,7 +37,7 @@ export default async function RentalsPage() {
 
       {rentals.length === 0 ? (
         <section className="mt-8 rounded-3xl bg-cream-50 p-8 text-center shadow-clay-sm">
-          <h2 className="font-display text-2xl font-bold text-ink-700">No rentals yet</h2>
+          <h2 className="heading-block font-bold text-ink-700">No rentals yet</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-ink-400">
             Rent & Read is available for eligible customers in India on individual book pages.
           </p>
@@ -50,7 +50,7 @@ export default async function RentalsPage() {
         <>
           {rentals.some((r) => r.isActive) && (
             <section className="mt-8 grid gap-4">
-              <h2 className="font-display text-lg font-bold text-ink-600">Active</h2>
+              <h2 className="heading-block font-bold text-ink-600">Active</h2>
               {rentals
                 .filter((r) => r.isActive)
                 .map((rental) => (
@@ -60,7 +60,7 @@ export default async function RentalsPage() {
           )}
           {rentals.some((r) => !r.isActive) && (
             <section className="mt-8 grid gap-4">
-              <h2 className="font-display text-lg font-bold text-ink-600">Expired Rentals</h2>
+              <h2 className="heading-block font-bold text-ink-600">Expired Rentals</h2>
               {rentals
                 .filter((r) => !r.isActive)
                 .map((rental) => (

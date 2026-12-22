@@ -143,12 +143,12 @@ export function CustomBundleBuilder({ bundle }: { bundle: BundleSummary }) {
               />
             )}
           </div>
-          <h1 className="mt-5 font-display text-3xl font-bold text-ink-900">{bundle.name}</h1>
+          <h1 className="heading-page mt-5 font-bold text-ink-900">{bundle.name}</h1>
           {bundle.description && <FormattedText text={bundle.description} className="mt-2 text-base leading-7 text-ink-500" />}
         </div>
 
         <div className="rounded-3xl bg-cream-50 p-5 shadow-clay-sm">
-          <h2 className="font-display text-xl font-bold text-ink-800">Choose your bundle</h2>
+          <h2 className="heading-block font-bold text-ink-800">Choose your bundle</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {enabledSizes.map((size) => (
               <button
@@ -172,7 +172,7 @@ export function CustomBundleBuilder({ bundle }: { bundle: BundleSummary }) {
           </div>
 
           <div className="mt-6 flex items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-bold text-ink-800">Select books</h2>
+            <h2 className="heading-block font-bold text-ink-800">Select books</h2>
             <p aria-live="polite" className="rounded-full bg-lilac-100 px-3 py-1 text-sm font-bold text-violet-800">
               Selected: {selectedIds.length} / {selectedQuantity ?? 0}
             </p>

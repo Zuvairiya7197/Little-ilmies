@@ -71,7 +71,7 @@ export default function ContactPage() {
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 Contact Us
               </p>
-              <h1 className="mt-3 font-display text-2xl font-bold leading-tight text-ink-700 xs:text-4xl">
+              <h1 className="heading-page mt-3 font-bold text-ink-700">
                 We&apos;re Here <br />
                 To Help You
                 <span
@@ -140,7 +140,7 @@ export default function ContactPage() {
         <div className="container-content pb-10 xs:pb-12">
           <div className="flex items-center justify-center gap-2">
             <Sparkle className="h-3.5 w-3.5 text-ink-300" aria-hidden="true" />
-            <h2 className="font-display text-xl font-semibold text-ink-700 xs:text-2xl">
+            <h2 className="heading-section font-semibold text-ink-700">
               Other Ways To Reach Us
             </h2>
             <Sparkle className="h-3.5 w-3.5 text-ink-300" aria-hidden="true" />
@@ -229,7 +229,7 @@ export default function ContactPage() {
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
                 Contact Us
               </p>
-              <h1 className="mt-3 font-display text-5xl font-bold leading-tight text-ink-700">
+              <h1 className="heading-display mt-3 font-bold text-ink-700">
                 We&apos;re Here <br />
                 <span className="inline-flex items-center gap-2">
                   To Help You
@@ -306,7 +306,7 @@ export default function ContactPage() {
                 className="h-3.5 w-3.5 text-ink-300"
                 aria-hidden="true"
               />
-              <h2 className="font-display text-2xl font-semibold text-ink-700">
+              <h2 className="heading-section font-semibold text-ink-700">
                 Other Ways To Reach Us
               </h2>
               <Sparkle

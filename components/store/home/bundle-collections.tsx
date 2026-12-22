@@ -75,7 +75,7 @@ export function BundleCard({ bundle, index }: { bundle: BundleSummary; index: nu
         <div className="absolute right-10 bottom-8 h-24 w-24 rounded-full bg-sage-100/70 blur-2xl" aria-hidden="true" />
         {savingsPercent > 0 && (
           <span
-            className={`absolute right-3 top-3 z-20 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-cream-50 shadow-soft ${SAVE_TINTS[index % SAVE_TINTS.length]}`}
+            className={`absolute right-3 top-3 z-20 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-cream-50 shadow-soft ${SAVE_TINTS[index % SAVE_TINTS.length]}`}
           >
             Save {savingsPercent}%
           </span>
@@ -175,7 +175,7 @@ export function BundleCollections({ bundles }: { bundles: BundleSummary[] }) {
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Bundle &amp; Save
             </span>
-            <h2 className="mt-2 font-display text-xl font-semibold leading-snug text-cream-50">
+            <h2 className="heading-block mt-2 font-semibold text-cream-50">
               Curated Bundle Collections
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-cream-100/80">
@@ -201,7 +201,7 @@ export function BundleCollections({ bundles }: { bundles: BundleSummary[] }) {
             <Gift className="h-3.5 w-3.5" aria-hidden="true" />
             Bundle &amp; Save
           </span>
-          <h2 className="mt-3 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+          <h2 className="heading-section mt-3 font-semibold text-ink-700">
             Bundle Collections
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-400 xs:text-base">

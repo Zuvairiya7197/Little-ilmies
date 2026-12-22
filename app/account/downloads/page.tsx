@@ -61,7 +61,7 @@ export default async function DownloadsPage() {
         </Link>
 
         <section className="relative xl:mt-2 xl:min-h-28">
-          <h1 className="flex items-center gap-2.5 font-display text-xl font-bold text-ink-700 xs:text-2xl xl:text-4xl">
+          <h1 className="heading-page flex items-center gap-2.5 font-bold text-ink-700">
             Downloads
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lilac-50 text-violet-600 xl:h-8 xl:w-8 xl:rounded-full xl:bg-gold-50 xl:text-gold-500">
               <Download className="h-4.5 w-4.5 xl:h-4 xl:w-4" aria-hidden="true" />

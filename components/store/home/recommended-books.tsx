@@ -20,7 +20,7 @@ export function RecommendedBooks({ products }: { products: ProductSummary[] }) {
       <div className="container-content">
         <div className="mb-5 xs:mb-6">
           <p className="section-eyebrow">Just for you</p>
-          <h2 id="recommended-heading" className="mt-2 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+          <h2 id="recommended-heading" className="heading-section mt-2 font-semibold text-ink-700">
             Recommended For You
           </h2>
         </div>

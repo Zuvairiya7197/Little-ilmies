@@ -65,7 +65,7 @@ export default async function CheckEmailPage({ searchParams }: PageProps) {
           />
         </div>
 
-        <h1 className="-mt-4 font-display text-2xl font-bold text-ink-700 xs:text-3xl">
+        <h1 className="heading-page -mt-4 font-bold text-ink-700">
           Check your email
         </h1>
         <p className="mx-auto mt-2.5 max-w-md break-words text-sm leading-relaxed text-ink-500 xs:text-base">
@@ -79,7 +79,7 @@ export default async function CheckEmailPage({ searchParams }: PageProps) {
             <Lock className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="font-display text-base font-bold text-ink-700">Didn&apos;t receive the email?</h2>
+            <h2 className="heading-block font-bold text-ink-700">Didn&apos;t receive the email?</h2>
             <p className="mt-1 text-sm leading-relaxed text-ink-500">
               Check your spam or promotions folder.
               <br />

@@ -36,7 +36,7 @@ export function ProductReviews({
 
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-24">
-      <h2 id="reviews-heading" className="font-display text-2xl font-bold text-ink-700">
+      <h2 id="reviews-heading" className="heading-section font-bold text-ink-700">
         Reviews from parents
       </h2>
 

@@ -14,7 +14,7 @@ export function NewArrivals({ products }: { products: ProductSummary[] }) {
         <div className="mb-5 flex items-start justify-between gap-4 xs:mb-6">
           <div>
             <p className="section-eyebrow">Just added</p>
-            <h2 id="new-arrivals-heading" className="mt-2 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+            <h2 id="new-arrivals-heading" className="heading-section mt-2 font-semibold text-ink-700">
               New Arrivals
             </h2>
             <p className="mt-1.5 text-sm text-ink-400 xs:text-base">

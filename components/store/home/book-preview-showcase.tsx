@@ -27,7 +27,7 @@ export function BookPreviewShowcase({ product }: { product: HomepageSampleProduc
       <div className="container-content grid grid-cols-1 items-center gap-4 xs:gap-5 lg:grid-cols-[minmax(0,0.75fr)_minmax(42rem,1.25fr)] lg:gap-20 xl:gap-24">
         <div className="relative z-10">
           <p className="section-eyebrow">See before you buy</p>
-          <h2 id="preview-heading" className="mt-2 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+          <h2 id="preview-heading" className="heading-section mt-2 font-semibold text-ink-700">
             Flip through real pages before you buy
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink-400">

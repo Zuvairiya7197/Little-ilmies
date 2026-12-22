@@ -40,7 +40,7 @@ export function ProductMobileAbout({ product }: { product: ProductDetail }) {
       </div>
 
       <div>
-        <h2 className="font-display text-2xl font-bold text-ink-700">About this {productNoun(product)}</h2>
+        <h2 className="heading-section font-bold text-ink-700">About this {productNoun(product)}</h2>
         <FormattedText text={product.description} className="mt-4 text-lg leading-relaxed text-ink-500" />
 
         <div className="mt-5 flex flex-wrap gap-5">
@@ -60,7 +60,7 @@ export function ProductMobileAbout({ product }: { product: ProductDetail }) {
         <HighlightList title="What's Included" items={product.whatsInside} />
         <HighlightList title="Learning Objectives" items={product.learningBenefits} />
         <div>
-          <h2 className="font-display text-xl font-bold text-ink-700">Suitable For</h2>
+          <h2 className="heading-block font-bold text-ink-700">Suitable For</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {product.bestFor.map((item) => (
               <span key={item} className="rounded-full bg-sage-50 px-3 py-1.5 text-xs font-semibold text-sage-700">
@@ -74,7 +74,7 @@ export function ProductMobileAbout({ product }: { product: ProductDetail }) {
       <div className="rounded-2xl border border-ink-100 bg-cream-50 p-5 shadow-soft">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-sage-700" aria-hidden="true" />
-          <h2 className="font-display text-xl font-bold text-ink-700">Usage License</h2>
+          <h2 className="heading-block font-bold text-ink-700">Usage License</h2>
         </div>
         <p className="mt-3 text-sm font-semibold text-ink-600">{licenseLabel(product.usageLicense)}</p>
         {product.licenseInfo && <p className="mt-2 text-sm leading-relaxed text-ink-500">{product.licenseInfo}</p>}
@@ -86,7 +86,7 @@ export function ProductMobileAbout({ product }: { product: ProductDetail }) {
 function HighlightList({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <h2 className="font-display text-xl font-bold text-ink-700">{title}</h2>
+      <h2 className="heading-block font-bold text-ink-700">{title}</h2>
       <ul className="mt-3 flex flex-col gap-2.5">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-ink-500">

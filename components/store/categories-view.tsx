@@ -73,7 +73,7 @@ export function CategoriesView({ categories }: { categories: Category[] }) {
   return (
     <div className="container-content py-6 xs:py-8 md:py-10">
       <div className="mb-6 xs:mb-8">
-        <h1 className="inline-flex items-center gap-2 font-display text-3xl font-bold text-ink-700 xs:text-4xl">
+        <h1 className="heading-page inline-flex items-center gap-2 font-bold text-ink-700">
           All Categories
           <Sparkles className="h-6 w-6 text-lemon-400" aria-hidden="true" />
         </h1>
@@ -120,7 +120,7 @@ export function CategoriesView({ categories }: { categories: Category[] }) {
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-semibold leading-tight text-ink-600 xs:text-xs">{label}</p>
-              <p className="mt-0.5 hidden text-[10px] leading-tight text-ink-300 xs:block">{description}</p>
+              <p className="mt-0.5 hidden text-[11px] leading-tight text-ink-300 xs:block">{description}</p>
             </div>
           </div>
         ))}

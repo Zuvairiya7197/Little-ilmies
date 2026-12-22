@@ -60,7 +60,7 @@ export default async function AccountDetailsPage() {
         </Link>
 
         <div className="mt-3 xl:mt-3">
-          <h1 className="font-display text-xl font-bold leading-tight text-ink-700 xs:text-2xl xl:text-4xl">
+          <h1 className="heading-page font-bold text-ink-700">
             Account Details <span className="text-blossom-400">♥</span>
           </h1>
           <p className="mt-2 text-sm font-medium text-ink-500 xl:mt-2 xl:text-lg xl:text-ink-400">

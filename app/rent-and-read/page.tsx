@@ -33,7 +33,7 @@ export default async function RentAndReadPage() {
     <div className="container-content py-8 md:py-12">
       <div className="mb-8 max-w-2xl">
         <p className="section-eyebrow text-sage-700">Rent &amp; Read</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-ink-700 xs:text-4xl">
+        <h1 className="heading-page mt-2 font-bold text-ink-700">
           Read selected Little Ilmies books online for 7 days.
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-400 xs:text-base">
@@ -45,7 +45,7 @@ export default async function RentAndReadPage() {
       <RentalEligibleGate
         fallback={
           <section className="rounded-3xl bg-cream-50 p-8 text-center shadow-clay-sm">
-            <h2 className="font-display text-2xl font-bold text-ink-700">
+            <h2 className="heading-section font-bold text-ink-700">
               Rent &amp; Read is available in India
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-400">
@@ -60,7 +60,7 @@ export default async function RentAndReadPage() {
       >
         {products.length === 0 ? (
         <section className="rounded-3xl bg-cream-50 p-8 text-center shadow-clay-sm">
-          <h2 className="font-display text-2xl font-bold text-ink-700">
+          <h2 className="heading-section font-bold text-ink-700">
             No Rent &amp; Read books yet
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-ink-400">

@@ -95,7 +95,7 @@ export default function AboutPage() {
       <div className="container-content relative">
         <Reveal className="mx-auto max-w-3xl text-center">
           <SectionEyebrow>Our Story</SectionEyebrow>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink-600 xs:text-5xl md:text-6xl">
+          <h1 className="heading-display mt-4 font-bold text-ink-600">
             About Little Ilmies <span className="text-blossom-400">♥</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-ink-500 xs:text-lg">
@@ -182,7 +182,7 @@ export default function AboutPage() {
 
         <Reveal className="mx-auto mt-14 max-w-4xl text-center md:mt-16">
           <SectionEyebrow>Our Foundation</SectionEyebrow>
-          <h2 className="mt-4 font-display text-3xl font-bold text-ink-700 xs:text-4xl">
+          <h2 className="heading-section mt-4 font-bold text-ink-700">
             Our Commitment to Authenticity
           </h2>
           <div className="mx-auto mt-4 flex max-w-48 items-center justify-center gap-3 text-blossom-400" aria-hidden="true">
@@ -226,7 +226,7 @@ export default function AboutPage() {
             <div className="absolute -right-8 top-8 h-28 w-28 rounded-full bg-cream-50/10" aria-hidden="true" />
             <Sparkles className="absolute left-1/4 top-8 h-5 w-5 text-cream-50/40" aria-hidden="true" />
             <Heart className="absolute bottom-12 left-20 h-8 w-8 fill-blossom-300 text-blossom-300" aria-hidden="true" />
-            <h2 className="font-display text-3xl font-bold text-cream-50">Our Promise</h2>
+            <h2 className="heading-section font-bold text-cream-50">Our Promise</h2>
             <p className="mx-auto mt-4 max-w-xl text-base font-medium leading-relaxed text-cream-50/90">
               All content is verified to be free from innovations and unconfirmed references,
               ensuring pure Islamic teachings for your children.

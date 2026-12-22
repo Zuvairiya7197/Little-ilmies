@@ -19,7 +19,7 @@ export function TestimonialsSection({ items, summary }: { items: TestimonialItem
               From our families, with love
               <Heart className="hidden h-3.5 w-3.5 shrink-0 fill-current xs:block" aria-hidden="true" />
             </p>
-            <h2 id="testimonials-heading" className="mt-2 font-display text-[1.375rem] font-semibold leading-tight text-ink-700 xs:text-2xl md:text-3xl">
+            <h2 id="testimonials-heading" className="heading-section mt-2 font-semibold text-ink-700">
               What parents are saying
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-400 md:text-base">

@@ -72,7 +72,7 @@ export function CartView() {
   if (lineItems.length === 0) {
     return (
       <div className="container-content py-8 xl:py-12">
-        <h1 className="font-display text-3xl font-semibold text-ink-700">My Cart</h1>
+        <h1 className="heading-page font-semibold text-ink-700">My Cart</h1>
         <EmptyState
           icon={ShoppingCart}
           title="Your cart is empty"
@@ -94,7 +94,7 @@ export function CartView() {
           <section className="min-w-0">
             <div>
               <div className="flex items-center gap-4">
-                <h1 className="font-display text-2xl font-bold leading-none text-ink-900 sm:text-3xl">
+                <h1 className="heading-page font-bold text-ink-900">
                   My Cart
                 </h1>
                 <span className="grid h-8 min-w-8 place-items-center rounded-full bg-lilac-100 px-2.5 font-display text-base font-bold text-ink-800">
@@ -216,7 +216,7 @@ export function CartView() {
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="font-display text-lg font-bold text-ink-900">Safe & Secure</h2>
+                  <h2 className="heading-block font-bold text-ink-900">Safe & Secure</h2>
                   <p className="mt-1 text-sm font-medium text-ink-400">
                     Your data and payments are always protected.
                   </p>
@@ -230,7 +230,7 @@ export function CartView() {
 
           <aside className="xl:pt-3">
             <div className="sticky top-5 rounded-3xl border border-lilac-200 bg-white/92 p-5 shadow-[0_20px_65px_rgba(75,31,124,0.09)]">
-              <h2 className="font-display text-xl font-bold text-ink-900">Order Summary</h2>
+              <h2 className="heading-block font-bold text-ink-900">Order Summary</h2>
 
               <form onSubmit={applyCoupon} className="mt-5">
                 <label className="mb-2 flex items-center gap-3 text-base font-semibold text-green-700" htmlFor="coupon">

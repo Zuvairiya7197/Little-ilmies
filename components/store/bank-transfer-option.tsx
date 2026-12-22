@@ -83,7 +83,7 @@ export function BankTransferOption({
           <Landmark className="h-5 w-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h2 className="font-display text-lg font-bold text-ink-700">Pay by bank transfer</h2>
+          <h2 className="heading-block font-bold text-ink-700">Pay by bank transfer</h2>
           <p className="text-sm text-ink-400">Card not working? Pay straight from your bank instead.</p>
         </div>
       </div>

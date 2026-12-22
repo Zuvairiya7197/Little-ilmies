@@ -24,7 +24,7 @@ export function CheckoutView({
   if (lineItems.length === 0) {
     return (
       <div className="container-content py-6 xs:py-8 md:py-10">
-        <h1 className="font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+        <h1 className="heading-page font-semibold text-ink-700">
           Checkout
         </h1>
         <EmptyState
@@ -45,7 +45,7 @@ export function CheckoutView({
     <div className="container-content pb-32 pt-6 xs:pt-8 md:pt-10">
       {/* Mobile & tablet: lock icon + subtitle + step tracker, matches app-style checkout design */}
       <div className="mx-auto mb-6 max-w-2xl">
-        <h1 className="flex items-center gap-2.5 font-display text-2xl font-semibold text-ink-700">
+        <h1 className="heading-page flex items-center gap-2.5 font-semibold text-ink-700">
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-50 text-ink-600">
             <Lock className="h-4 w-4" aria-hidden="true" />
           </span>

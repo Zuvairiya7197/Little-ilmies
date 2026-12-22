@@ -285,10 +285,10 @@ export function SiteFooter() {
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-[11px] font-bold leading-snug text-ink-700">
+                    <p className="text-xs font-bold leading-snug text-ink-700">
                       {label}
                     </p>
-                    <p className="mt-1 text-[10px] leading-snug text-ink-400">
+                    <p className="mt-1 text-[11px] leading-snug xs:text-xs text-ink-400">
                       {description}
                     </p>
                   </div>

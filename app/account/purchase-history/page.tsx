@@ -74,7 +74,7 @@ export default async function PurchaseHistoryPage() {
       <div className="container-content relative">
         <div className={`relative min-h-0 text-center xl:text-left ${orders.length > 0 ? "xl:min-h-40" : ""}`}>
           <div className="xl:flex xl:flex-wrap xl:items-baseline xl:gap-4">
-            <h1 className="font-display text-xl font-bold leading-tight text-ink-700 xs:text-2xl xl:text-4xl">
+            <h1 className="heading-page font-bold text-ink-700">
               Purchase History <span className="text-blossom-400">♥</span>
             </h1>
             <p className="mt-2 break-all text-xs font-medium leading-snug text-ink-400 xs:text-sm xl:mt-0 xl:flex xl:flex-wrap xl:items-center xl:gap-2 xl:break-normal xl:text-base">

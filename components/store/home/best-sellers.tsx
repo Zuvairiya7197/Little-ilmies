@@ -20,7 +20,7 @@ export function BestSellers({ products }: { products: ProductSummary[] }) {
               <Star className="hidden h-3.5 w-3.5 fill-blossom-400 text-blossom-400 md:block" aria-hidden="true" />
               Best Sellers
             </span>
-            <h2 id="bestsellers-heading" className="mt-3 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+            <h2 id="bestsellers-heading" className="heading-section mt-3 font-semibold text-ink-700">
               What families are reading now
             </h2>
             <p className="mt-1.5 text-sm text-ink-400 xs:text-base">

@@ -426,7 +426,7 @@ export function CheckoutForm({
           over which one's value wins at validation time), just restyled per size. */}
       <div className={cn("rounded-3xl bg-cream-50 p-5 shadow-clay-sm", mobilePhase === "payment" && "hidden")}>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-ink-700">
+          <h2 className="heading-block font-bold text-ink-700">
             <span>Contact Information</span>
           </h2>
           {isLoggedIn ? (
@@ -534,7 +534,7 @@ export function CheckoutForm({
 
           <div className="rounded-3xl bg-cream-50 p-5 shadow-clay-sm">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-lg font-bold text-ink-700">Order Items ({lineItems.length})</h2>
+              <h2 className="heading-block font-bold text-ink-700">Order Items ({lineItems.length})</h2>
               <Link href="/cart" className="shrink-0 text-sm font-semibold text-blossom-600">
                 Edit Cart
               </Link>
@@ -588,7 +588,7 @@ export function CheckoutForm({
           )}
 
           <div className="rounded-3xl bg-cream-50 p-5 shadow-clay-sm">
-            <h2 className="font-display text-lg font-bold text-ink-700">Payment Methods</h2>
+            <h2 className="heading-block font-bold text-ink-700">Payment Methods</h2>
             {isCashfree && (
               <p className="mt-3 text-sm text-ink-500">
                 You&apos;ll choose how to pay on Cashfree&apos;s secure page next.
@@ -617,7 +617,7 @@ export function CheckoutForm({
                     <span className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-ink-700">{label}</span>
                       {badge && (
-                        <span className="rounded-full bg-sage-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sage-700">
+                        <span className="rounded-full bg-sage-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-sage-700">
                           {badge}
                         </span>
                       )}
@@ -670,7 +670,7 @@ export function CheckoutForm({
 
           <div className="rounded-3xl bg-cream-50 p-5 shadow-clay-sm">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-lg font-bold text-ink-700">Order Summary</h2>
+              <h2 className="heading-block font-bold text-ink-700">Order Summary</h2>
               <span className="text-sm font-semibold text-blossom-600">{lineItems.length} Items</span>
             </div>
             <div className="mt-3 flex flex-col gap-2 border-t border-ink-100 pt-3 text-sm">

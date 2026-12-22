@@ -43,7 +43,7 @@ export function WhyParentsChoose() {
   return (
     <section aria-label="Why parents choose Little Ilmies" className="border-y border-ink-100 bg-cream-100 py-8 xs:py-10 md:py-12">
       <div className="container-content">
-        <h2 className="font-display text-2xl font-semibold text-ink-700 md:text-center md:text-3xl">
+        <h2 className="heading-section font-semibold text-ink-700 md:text-center">
           Why Parents Choose Little Ilmies
         </h2>
 

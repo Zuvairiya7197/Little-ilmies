@@ -9,7 +9,7 @@ export function RelatedBooks({ products }: { products: ProductSummary[] }) {
   return (
     <section aria-labelledby="related-heading" className="scroll-mt-24">
       <div className="flex items-center justify-between">
-        <h2 id="related-heading" className="font-display text-xl font-bold text-ink-700">
+        <h2 id="related-heading" className="heading-section font-bold text-ink-700">
           You may also like
         </h2>
         <Link

@@ -22,7 +22,7 @@ export default async function ReviewsPage() {
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <p className="section-eyebrow">Real families, real words</p>
-          <h1 className="mt-2 font-display text-3xl font-semibold text-ink-700 md:text-4xl">What parents are saying</h1>
+          <h1 className="heading-page mt-2 font-semibold text-ink-700">What parents are saying</h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-400 md:text-base">
             Every review here comes from a real family: Amazon reviews of our paperbacks, verified buyers on this site,
             and messages parents sent us on WhatsApp or by email. We share them exactly as written.

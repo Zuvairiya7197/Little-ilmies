@@ -8,7 +8,7 @@ export function SellerDetails() {
       <div className="container-content">
         <div className="mx-auto grid max-w-3xl gap-6 rounded-3xl bg-cream-50 p-6 shadow-clay-sm sm:grid-cols-2">
           <div>
-            <h2 id="seller-details-heading" className="font-display text-lg font-bold text-ink-700">
+            <h2 id="seller-details-heading" className="heading-block font-bold text-ink-700">
               Seller details
             </h2>
             <dl className="mt-3 flex flex-col gap-1.5 text-sm text-ink-500">
@@ -39,7 +39,7 @@ export function SellerDetails() {
             </dl>
           </div>
           <div>
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink-700">
+            <h2 className="heading-block flex items-center gap-2 font-bold text-ink-700">
               <ShieldCheck className="h-5 w-5 text-sage-700" aria-hidden="true" />
               Grievance Officer
             </h2>

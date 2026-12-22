@@ -47,7 +47,7 @@ export default async function BankTransferPage({ params }: PageProps) {
       {order.status === "PAID" ? (
         <div className="rounded-3xl bg-sage-50 p-6 text-center shadow-clay-sm">
           <CheckCircle2 className="mx-auto h-10 w-10 text-sage-600" aria-hidden="true" />
-          <h1 className="mt-3 font-display text-2xl font-bold text-ink-700">Payment received — JazakAllahu khairan!</h1>
+          <h1 className="heading-page mt-3 font-bold text-ink-700">Payment received — JazakAllahu khairan!</h1>
           <p className="mt-2 text-sm text-ink-500">
             Your books are ready. Sign in with the email you ordered with to download them.
           </p>
@@ -59,7 +59,7 @@ export default async function BankTransferPage({ params }: PageProps) {
       ) : isExpired ? (
         <div className="rounded-3xl bg-cream-50 p-6 text-center shadow-clay-sm">
           <Clock className="mx-auto h-10 w-10 text-ink-300" aria-hidden="true" />
-          <h1 className="mt-3 font-display text-2xl font-bold text-ink-700">This order&apos;s payment window has ended</h1>
+          <h1 className="heading-page mt-3 font-bold text-ink-700">This order&apos;s payment window has ended</h1>
           <p className="mt-2 text-sm text-ink-500">
             Please place a new order. If you&apos;ve already sent the money, message us on WhatsApp with your reference{" "}
             <span className="font-mono font-semibold">{reference}</span> and we&apos;ll sort it out.
@@ -71,7 +71,7 @@ export default async function BankTransferPage({ params }: PageProps) {
       ) : order.status !== "PENDING" ? (
         <div className="rounded-3xl bg-cream-50 p-6 text-center shadow-clay-sm">
           <XCircle className="mx-auto h-10 w-10 text-ink-300" aria-hidden="true" />
-          <h1 className="mt-3 font-display text-2xl font-bold text-ink-700">This order was cancelled</h1>
+          <h1 className="heading-page mt-3 font-bold text-ink-700">This order was cancelled</h1>
           <p className="mt-2 text-sm text-ink-500">If you already sent money for it, please message us on WhatsApp.</p>
         </div>
       ) : (
@@ -79,7 +79,7 @@ export default async function BankTransferPage({ params }: PageProps) {
           <div className="flex items-start gap-3">
             <Clock className="mt-1 h-6 w-6 shrink-0 text-gold-600" aria-hidden="true" />
             <div>
-              <h1 className="font-display text-2xl font-bold text-ink-700 xs:text-3xl">
+              <h1 className="heading-page font-bold text-ink-700">
                 Your order is reserved until{" "}
                 {deadline.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
               </h1>
@@ -106,7 +106,7 @@ export default async function BankTransferPage({ params }: PageProps) {
       )}
 
       <div className="mt-6 rounded-3xl bg-cream-50 p-5 shadow-clay-sm">
-        <h2 className="font-display text-lg font-bold text-ink-700">Order {reference}</h2>
+        <h2 className="heading-block font-bold text-ink-700">Order {reference}</h2>
         <ul className="mt-3 flex flex-col gap-1.5 text-sm text-ink-500">
           {order.items.map((item) => (
             <li key={item.id} className="flex justify-between gap-3">

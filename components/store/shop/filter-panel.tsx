@@ -68,7 +68,7 @@ export function FilterPanel({
     <div className="flex flex-col gap-7">
       {showHeading && (
         <div className="flex items-center justify-between border-b border-ink-100 pb-4">
-          <h2 className="font-display text-xl font-bold text-ink-700">Filters</h2>
+          <h2 className="heading-block font-bold text-ink-700">Filters</h2>
           {activeFilterCount > 0 && (
             <button
               type="button"

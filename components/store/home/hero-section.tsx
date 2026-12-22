@@ -38,7 +38,7 @@ function MobileHero() {
         <BookOpen className="h-6 w-6 text-cream-50" aria-hidden="true" />
       </span>
 
-      <h1 className="relative mx-auto mt-5 max-w-xs font-display text-[1.7rem] font-semibold leading-[1.15] text-cream-50">
+      <h1 className="heading-page relative mx-auto mt-5 max-w-xs font-semibold text-cream-50">
         Start building your child&apos;s Islamic learning library today.
       </h1>
 
@@ -79,7 +79,7 @@ function DesktopHero() {
 
       <div className="container-content absolute inset-0 flex items-center">
         <div className="flex flex-col items-start text-left md:max-w-md">
-          <h1 className="animate-fade-up max-w-lg font-display text-[2.25rem] font-semibold leading-[1.1] text-ink-700 [animation-delay:60ms] xs:text-4xl md:text-5xl">
+          <h1 className="heading-display animate-fade-up max-w-lg font-semibold text-ink-700 [animation-delay:60ms]">
             A Little Library
             <br />
             For Curious Hearts

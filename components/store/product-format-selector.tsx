@@ -166,7 +166,7 @@ export function ProductFormatSelector({ product }: ProductFormatSelectorProps) {
 
   return (
     <section aria-labelledby="formats-heading" className="mt-6 lg:mt-7">
-      <h2 id="formats-heading" className="font-display text-lg font-bold text-ink-700 sm:text-xl">
+      <h2 id="formats-heading" className="heading-block font-bold text-ink-700">
         {variants.length > 1 ? "Available Formats" : "Format"}
       </h2>
 

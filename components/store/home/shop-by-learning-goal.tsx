@@ -12,7 +12,7 @@ export function ShopByLearningGoal() {
             <GraduationCap className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
             Shop by Learning Goal
           </span>
-          <h2 id="learning-goal-heading" className="mt-3 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+          <h2 id="learning-goal-heading" className="heading-section mt-3 font-semibold text-ink-700">
             What do you want your child to <span className="text-blossom-600">learn?</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-400 xs:text-base">

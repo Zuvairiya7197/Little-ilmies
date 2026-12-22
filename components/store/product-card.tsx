@@ -84,7 +84,7 @@ export function ProductCard({ product, tintIndex = 0 }: { product: ProductSummar
         {(product.isBestseller || product.isNewArrival || isOnSale) && (
           <span
             className={cn(
-              "absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide xs:text-[11px]",
+              "absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide",
               isOnSale
                 ? "bg-blossom-500 text-cream-50"
                 : product.isBestseller

@@ -58,7 +58,7 @@ export function CartDrawer() {
             transition={{ type: "tween", duration: 0.28, ease: "easeOut" }}
           >
             <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-              <h2 className="font-display text-lg font-semibold text-ink-600">
+              <h2 className="heading-block font-semibold text-ink-600">
                 Your Cart {count > 0 && `(${count})`}
               </h2>
               <button

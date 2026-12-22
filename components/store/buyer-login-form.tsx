@@ -53,7 +53,7 @@ export function BuyerLoginForm({ callbackUrl }: { callbackUrl?: string }) {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ink-50 text-ink-500 shadow-soft">
           <BookOpen className="h-7 w-7" aria-hidden="true" />
         </span>
-        <h1 className="mt-4 font-display text-2xl font-bold text-ink-700 sm:text-3xl">Login to Little Ilmies</h1>
+        <h1 className="heading-page mt-4 font-bold text-ink-700">Login to Little Ilmies</h1>
         <p className="mt-2 max-w-xs text-sm font-medium leading-relaxed text-ink-400">
           No password needed. We&apos;ll email you a secure link to sign in.
         </p>

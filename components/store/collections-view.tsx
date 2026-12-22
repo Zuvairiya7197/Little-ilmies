@@ -12,7 +12,7 @@ export function CollectionsView({ categories }: { categories: Category[] }) {
           Featured Collections
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
         </p>
-        <h1 className="mt-2 font-display text-2xl font-semibold text-ink-700 xs:text-3xl">
+        <h1 className="heading-page mt-2 font-semibold text-ink-700">
           Curated for every learning moment
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-400 xs:text-base">
